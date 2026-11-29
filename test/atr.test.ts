@@ -48,6 +48,14 @@ describe('computeAtr', () => {
     }));
     expect(computeAtr(bars)).toBeCloseTo(4, 10);
   });
+  it('is order-independent: unsorted bars give the same ATR (audit P2)', () => {
+    const ordered = Array.from({ length: 20 }, (_, i) => ({
+      day: `2026-01-${String(i + 1).padStart(2, '0')}`,
+      open: 100, high: 102, low: 98, close: 100 + (i === 10 ? 10 : 0),
+    }));
+    const shuffled = [...ordered].reverse();
+    expect(computeAtr(shuffled)).toBeCloseTo(computeAtr(ordered)!, 10);
+  });
   it('a gap day raises ATR (gap-aware TR)', () => {
     const bars = Array.from({ length: 20 }, (_, i) => ({
       day: `2026-01-${String(i + 1).padStart(2, '0')}`,
@@ -83,6 +91,19 @@ describe('sizeByAtr', () => {
   });
   it('blocks on missing ATR', () => {
     const r = sizeByAtr({ equity: 1000, entryPrice: 100, atr: 0, perTradeCap: 0.1, dailyCap: 0.3, deployedToday: 0 });
+    expect(r.blocked).toBe(true);
+  });
+  it('blocks on a zero/negative stop multiplier (stop at or above entry — audit P2)', () => {
+    // stopMultiplier 0 -> stopDistance 0 -> stopFraction 0 -> rawSize
+    // risk/0 = Infinity, sized at the full cap with a stop that fires on
+    // the next tick. Must block instead.
+    const zero = sizeByAtr({ equity: 1000, entryPrice: 100, atr: 1, perTradeCap: 0.1, dailyCap: 0.3, deployedToday: 0, stopMultiplier: 0 });
+    expect(zero.blocked).toBe(true);
+    const neg = sizeByAtr({ equity: 1000, entryPrice: 100, atr: 1, perTradeCap: 0.1, dailyCap: 0.3, deployedToday: 0, stopMultiplier: -2 });
+    expect(neg.blocked).toBe(true);
+  });
+  it('blocks on a zero/negative risk fraction', () => {
+    const r = sizeByAtr({ equity: 1000, entryPrice: 100, atr: 1, perTradeCap: 0.1, dailyCap: 0.3, deployedToday: 0, riskFraction: 0 });
     expect(r.blocked).toBe(true);
   });
 });

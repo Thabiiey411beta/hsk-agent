@@ -37,6 +37,17 @@
 <div class="card"><h2>Decision journal (latest)</h2><div id="journal">—</div></div>
 
 <script>
+// POST endpoints (/api/chat, /api/poll) require the HSK_LOCAL_TOKEN env value
+// as the x-hsk-token header — the old UI sent no token, so every chat/poll
+// from the page 401'd and the log showed "Agent: undefined". The token is
+// asked once per page load and kept only in this variable (never stored).
+let localToken = null;
+function getToken() {
+  if (localToken === null) {
+    localToken = window.prompt('Local token (HSK_LOCAL_TOKEN) for chat / poll:') || '';
+  }
+  return localToken;
+}
 async function refresh() {
   const s = await (await fetch('/api/state')).json();
   document.getElementById('stats').innerHTML =
@@ -74,14 +85,14 @@ async function sendChat() {
   inp.value = '';
   const log = document.getElementById('chatlog');
   log.textContent += '\nYou: ' + msg;
-  const r = await (await fetch('/api/chat', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ message: msg }) })).json();
-  log.textContent += '\nAgent: ' + r.reply + '\n';
+  const r = await (await fetch('/api/chat', { method: 'POST', headers: {'Content-Type':'application/json', 'x-hsk-token': getToken()}, body: JSON.stringify({ message: msg }) })).json();
+  log.textContent += '\nAgent: ' + (r.reply ?? ('ERROR: ' + (r.error || 'chat failed'))) + '\n';
   log.scrollTop = log.scrollHeight;
   refresh();
 }
 async function pollNow() {
-  const r = await (await fetch('/api/poll', { method: 'POST' })).json();
-  document.getElementById('pollmsg').textContent = r.action || '';
+  const r = await (await fetch('/api/poll', { method: 'POST', headers: {'x-hsk-token': getToken()} })).json();
+  document.getElementById('pollmsg').textContent = r.action || ('ERROR: ' + (r.error || 'poll failed'));
   refresh();
 }
 refresh(); setInterval(refresh, 15000);

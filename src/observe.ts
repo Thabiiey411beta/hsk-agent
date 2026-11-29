@@ -1,6 +1,7 @@
 // On-chain TWAP reader via Uniswap V3 pool observe().
-// Testnet only (chain 133). Read-only: eth_call only, never sends a tx
-// (except increaseCardinality, which is an explicit setup step).
+// Testnet only (chain 133). Read-only: eth_call only, never sends a tx.
+// (increaseCardinality, the one write, lives in scripts/setup.ts —
+// it is an explicit setup step, not part of the agent's read path.)
 //
 // Verified live 2026-11-23 (block ~36,121,087):
 //   observe(uint32[] secondsAgos) selector 0x883bdbfd returns
@@ -10,14 +11,14 @@
 //   Windows 1h/24h/7d work on the demo pools; 30d reverts OLD (observation
 //   cardinality is 1 on the 0.05% pool, 16 on the 0.3% pool — anyone may call
 //   increaseObservationCardinalityNext, permissionless).
-//   Both demo pools are FROZEN at tick -43600 / -39926 (no swaps since ~Nov 1):
-//   TWAP == spot, reported with frozen: true rather than failing.
+//   Both demo pools were FROZEN at tick -43600 / -39926 Nov 1-27 (no swaps
+//   in that window); trading resumed Nov 28-29 (ticks -43145 / -40425,
+//   verified live 2026-11-29) — do not assert "frozen" as current state.
 //   The liquid test pair tWHSK/tUSDT 0x840fa6e4... has token0 = tWHSK (18 dec),
 //   token1 = tUSDT (6 dec) — the decimal correction matters there (tick
 //   -300757 -> ~0.0869 tUSDT per tWHSK, NOT the raw 1.0001^tick).
-import { Contract, type JsonRpcProvider, type Wallet } from 'ethers';
+import { Contract, type JsonRpcProvider } from 'ethers';
 import { meanTickFromCumulatives, pricesEqualWithin, tickToUsdtPerWhskGeneral } from './math.js';
-import { assertTestnet } from './quoter.js';
 
 export const POOL_ABI = [
   'function observe(uint32[] secondsAgos) view returns (int56[] tickCumulatives, uint160[] secondsPerLiquidityCumulativeX128s)',
@@ -150,28 +151,4 @@ export async function getCardinality(
   } catch {
     return null;
   }
-}
-
-/** Permissionless setup step: raise a pool's observation cardinality so
- *  longer TWAP windows stop reverting OLD. Anyone may call this (Uniswap V3
- *  pools expose it without access control); it only writes the pool's own
- *  observation bookkeeping. Chain-checked to testnet 133; refuses mainnet.
- *  Returns the tx hash plus before/after cardinality. */
-export async function increaseCardinality(
-  provider: JsonRpcProvider,
-  wallet: Wallet,
-  poolAddress: string,
-  target: number,
-): Promise<{ txHash: string; before: number | null; after: number | null }> {
-  await assertTestnet(provider);
-  if (!Number.isInteger(target) || target < 1 || target > 65535) {
-    throw new Error(`invalid cardinality target ${target}`);
-  }
-  const before = await getCardinality(provider, poolAddress);
-  const pool = new Contract(poolAddress, POOL_ABI, wallet);
-  const tx = await pool.increaseObservationCardinalityNext(target);
-  const receipt = await tx.wait();
-  if (receipt?.status !== 1) throw new Error(`increaseCardinality tx reverted: ${tx.hash}`);
-  const after = await getCardinality(provider, poolAddress);
-  return { txHash: tx.hash as string, before: before?.cardinality ?? null, after: after?.cardinalityNext ?? null };
 }

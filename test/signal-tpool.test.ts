@@ -28,7 +28,7 @@ describe('scoreTPoolSignal', () => {
   });
   it('price above the 24h TWAP subtracts TWAP points (signed, like v1) and direction none', () => {
     const s = scoreTPoolSignal({ price: 0.095, twap24h: 0.0869, twap7d: 0.0869, volumeTrend: 1 });
-    expect(s.components.twap).toBe(-42); // +932 bps deviation -> -932/1000 * 45
+    expect(s.components.twap).toBe(-45); // +932 bps deviation -> saturates at the 2% scale (was -42 at the old 10% scale)
     expect(s.direction).toBe('none');
   });
   it('fresh Supra below the pool adds points; above subtracts; stale scores 0', () => {
@@ -56,5 +56,47 @@ describe('scoreTPoolSignal', () => {
     const s = scoreTPoolSignal({ price: 0.0869, twap24h: 0, twap7d: 0, volumeTrend: 1 });
     expect(s.components.twap).toBe(0);
     expect(s.twapDeviationBps).toBe(0);
+  });
+});
+
+describe('scoreTPoolSignal round-1 fixes (2026-11-29)', () => {
+  it('TWAP full scale is 2% (200 bps): a 2% dip scores the full 45', () => {
+    const s = scoreTPoolSignal({ price: 0.085, twap24h: 0.0869, twap7d: 0.0869, volumeTrend: 1 });
+    expect(s.components.twap).toBe(45); // -219 bps -> saturates at the 2% scale
+    const half = scoreTPoolSignal({ price: 0.086, twap24h: 0.0869, twap7d: 0.0869, volumeTrend: 1 });
+    expect(half.components.twap).toBe(23); // -104 bps -> ~half of 45
+  });
+  it('ADX >= 25 selects momentum: price ABOVE the TWAP adds points, mode is momentum', () => {
+    const s = scoreTPoolSignal({ price: 0.0887, twap24h: 0.0869, twap7d: 0.0869, volumeTrend: 1, adx: 30 });
+    expect(s.mode).toBe('momentum');
+    expect(s.components.twap).toBe(45); // +207 bps above TWAP, momentum sign
+    expect(s.direction).toBe('buy-whsk');
+  });
+  it('ADX < 25 keeps mean reversion: the same rise subtracts points', () => {
+    const s = scoreTPoolSignal({ price: 0.0887, twap24h: 0.0869, twap7d: 0.0869, volumeTrend: 1, adx: 12 });
+    expect(s.mode).toBe('mean-reversion');
+    expect(s.components.twap).toBe(-45);
+    expect(s.direction).toBe('none');
+  });
+  it('no ADX (null) defaults to mean reversion', () => {
+    const s = scoreTPoolSignal({ price: 0.0782, twap24h: 0.0869, twap7d: 0.0869, volumeTrend: 1, adx: null });
+    expect(s.mode).toBe('mean-reversion');
+    expect(s.components.twap).toBe(45);
+  });
+  it('R2 staleness zeroes the TWAP component (twapStale)', () => {
+    const s = scoreTPoolSignal({ price: 0.0782, twap24h: 0.0869, twap7d: 0.0869, volumeTrend: 1, twapStale: true });
+    expect(s.components.twap).toBe(0);
+    expect(s.twapStale).toBe(true);
+    expect(s.reasons.join(' ')).toMatch(/STALE \(R2/);
+  });
+  it('R3 divergence breach zeroes the reference component (divergenceBreached)', () => {
+    const s = scoreTPoolSignal({
+      price: 0.08, twap24h: 0.084, twap7d: 0.084, volumeTrend: 1,
+      supraPrice: 0.08426, supraStatus: 'fresh', divergenceBreached: true,
+    });
+    expect(s.components.supra).toBe(0);
+    expect(s.referenceSource).toBe('none');
+    expect(s.divergenceBreached).toBe(true);
+    expect(s.reasons.join(' ')).toMatch(/R3 DIVERGENCE BREACH/);
   });
 });

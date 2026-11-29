@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   readAnchorFromContract,
   readCapsFromContract,
+  readPoolFromContract,
   readPositionFromContract,
   tighterCap,
   type VaultContractLike,
@@ -59,6 +60,20 @@ describe('readPositionFromContract', () => {
   it('unknown position reports exists=false', async () => {
     const p = await readPositionFromContract(fakeVault, '0xnope');
     expect(p.exists).toBe(false);
+  });
+});
+
+describe('readPoolFromContract (audit P1: the agent must verify the vault pool)', () => {
+  it('returns the pool address', async () => {
+    expect(await readPoolFromContract(fakeVault)).toBe('0xff2b7e501c870980bf5641b4a70d0f9fb0f6f6ab');
+  });
+  it('a reverting pool read returns null (caller blocks, fail-closed)', async () => {
+    const bad: VaultContractLike = { ...fakeVault, pool: async () => { throw new Error('revert'); } };
+    expect(await readPoolFromContract(bad)).toBeNull();
+  });
+  it('a malformed pool address returns null', async () => {
+    const bad: VaultContractLike = { ...fakeVault, pool: async () => 'not-an-address' };
+    expect(await readPoolFromContract(bad)).toBeNull();
   });
 });
 

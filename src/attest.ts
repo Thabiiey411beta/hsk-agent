@@ -12,8 +12,10 @@
 //   schema: bytes32 proposalId,bytes32 rationaleHash,bytes32 txHash,
 //           uint256 notionalUsd,bool exitPath,string engine,string origin
 //   resolver: none, revocable: false.
-// Attestation is a SEPARATE, explicitly-invoked step (never automatic in the
-// poll loop). Gelato / Chainlink Automation are NOT on HSK — not used here.
+// Attestation is a SEPARATE step, invoked by the agent ONLY after a live
+// fill (see agent.ts anchorAndAttest) — automatic only after a live fill,
+// never on a paper fill and never as a standalone poll step. Gelato /
+// Chainlink Automation are NOT on HSK — not used here.
 import { AbiCoder, Contract, ethers, keccak256, toUtf8Bytes, type Wallet } from 'ethers';
 import { EAS } from './config.js';
 import { assertWalletTestnet } from './execution.js';
@@ -143,28 +145,6 @@ export function schemaUidFor(schema: string, resolver: string, revocable: boolea
   );
 }
 
-/** Register a NEW schema on the testnet SchemaRegistry (explicit step only).
- *  Returns the schema UID, verified by reading it back from the registry.
- *  Do NOT call with Flow's schema string — it is already registered. */
-export async function registerSchema(
-  wallet: Wallet,
-  schema: string,
-  resolver: string,
-  revocable: boolean,
-): Promise<{ txHash: string; schemaUid: string }> {
-  await assertWalletTestnet(wallet);
-  const registry = new Contract(EAS.schemaRegistry, SCHEMA_REGISTRY_ABI, wallet);
-  const tx = await registry.register(schema, resolver, revocable);
-  const receipt = await tx.wait();
-  if (receipt?.status !== 1) throw new Error(`registerSchema tx reverted: ${tx.hash}`);
-  const uid = schemaUidFor(schema, resolver, revocable);
-  const back = await registry.getSchema(uid);
-  if (back.schema !== schema) {
-    throw new Error(`registerSchema: UID ${uid} did not read back the registered schema`);
-  }
-  return { txHash: tx.hash as string, schemaUid: uid };
-}
-
 export interface AttestTradeOpts extends TradeAttestationData {
   /** Recipient of the attestation (default: the attesting wallet). */
   recipient?: string;
@@ -173,7 +153,8 @@ export interface AttestTradeOpts extends TradeAttestationData {
 }
 
 /** Attest one executed trade (or trade-adjacent on-chain action) to EAS.
- *  Explicitly invoked only — never automatic. Returns the attestation UID
+ *  Invoked by the agent only after a live fill — never on a paper fill,
+ *  never as a standalone poll step. Returns the attestation UID
  *  (parsed from the Attested event in the receipt) and the tx hash. */
 export async function attestTrade(
   wallet: Wallet,

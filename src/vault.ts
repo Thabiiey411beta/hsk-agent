@@ -1,8 +1,11 @@
-// Read-only client for RiskVault v2 (testnet). The agent reads these caps
-// every poll and enforces the TIGHTER of on-chain caps vs local config —
-// v1's vault was deployed but never read; this module is the fix.
-// No transactions here: anchoring / position registration / exit triggering
-// live in the vault contract and are invoked through their own explicit paths.
+// Read client for RiskVault v2 (testnet) + its write paths. The agent reads
+// these caps every poll and enforces the TIGHTER of on-chain caps vs local
+// config — v1's vault was deployed but never read; this module is the fix.
+// Writes live here too: anchorBatch / registerVaultPosition /
+// triggerExitIfBreached send real transactions from an explicit signing
+// wallet, chain-checked to testnet 133 (assertWalletTestnet). Paper mode
+// without a wallet skips them and journals the skip. No keys are ever read
+// or logged here.
 import { Contract, keccak256, toUtf8Bytes, type JsonRpcProvider, type Wallet } from 'ethers';
 import { assertWalletTestnet } from './execution.js';
 
@@ -98,11 +101,6 @@ export async function readAnchor(
   return readAnchorFromContract(vault, batchId);
 }
 
-export async function readAnchorCount(provider: JsonRpcProvider, vaultAddress: string): Promise<number> {
-  const vault = new Contract(vaultAddress, VAULT_ABI, provider) as unknown as VaultContractLike;
-  return Number(await vault.anchorCount());
-}
-
 /** Read a registered position (entry/stop prices, exit flag). */
 export async function readPositionFromContract(
   contract: VaultContractLike,
@@ -145,6 +143,28 @@ export async function readPoolKind(provider: JsonRpcProvider, vaultAddress: stri
   } catch {
     return null;
   }
+}
+
+/** Read the vault's pool address. Returns null when the read fails or the
+ *  vault predates pool() (v1) — the caller must treat null as a mismatch,
+ *  not as "any pool". The agent checks this every poll: kind alone cannot
+ *  prove the on-chain stop watches the t-pool — a vault pointed at a
+ *  different kind-1 pool would pass the kind check while its stop watched
+ *  the wrong market. */
+export async function readPoolFromContract(
+  contract: Pick<VaultContractLike, 'pool'>,
+): Promise<string | null> {
+  try {
+    const pool = await contract.pool();
+    return typeof pool === 'string' && /^0x[0-9a-fA-F]{40}$/.test(pool) ? pool : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function readPool(provider: JsonRpcProvider, vaultAddress: string): Promise<string | null> {
+  const vault = new Contract(vaultAddress, VAULT_ABI, provider) as unknown as VaultContractLike;
+  return readPoolFromContract(vault);
 }
 
 /** Deterministic bytes32 position id for an agent position id string. */

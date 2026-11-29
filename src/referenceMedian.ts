@@ -40,7 +40,8 @@
 //     the fetch itself fails (<3 sources responding). A spread rejection is
 //     NOT masked by the cache — current venue disagreement is evidence, and
 //     serving a stale price over it would hide that. A cached reading is
-//     flagged fromCache:true and its ageSec is the age of the cached price.
+//     flagged fromCache:true with fresh:false and its ageSec is the age of
+//     the cached price — it never scores, it is diagnostics only.
 //   - Stale/missing = the reference component scores 0, fail-closed, journaled.
 //   - The median NEVER overrides a fresh on-chain oracle (see src/signal.ts:
 //     Supra fresh always wins; the median fills the reference slot only
@@ -260,7 +261,9 @@ export class ReferenceMedianReader {
    * One median read. Returns the reading (fresh, or from cache after a
    * fetch failure) or null on ANY rejection: too few sources, spread > 2%,
    * or cache expired. A spread rejection is never masked by the cache.
-   * Callers must check `fresh` — a null reading is a missing reference.
+   * A cached reading has fresh: false and fromCache: true — it is served
+   * for diagnostics only and never scores. Callers must check `fresh` —
+   * a null reading is a missing reference.
    */
   async read(): Promise<ReferenceMedianReading | null> {
     const now = this.nowMs();
@@ -286,11 +289,14 @@ export class ReferenceMedianReader {
     // Fetch failed (<3 sources): serve last-good if still within 5 min.
     // A spread rejection (aggregated.ok === false with enough sources) is
     // deliberate disagreement — do NOT serve cache over it.
+    // The cached reading is labelled fresh: false (it is stale by
+    // definition) — it is served for diagnostics/journaling only and
+    // never scores: the agent only scores readings with fresh === true.
     const spreadRejected = readings.length >= this.minSources;
     if (!spreadRejected && this.lastGood) {
       const ageSec = (now - this.lastGood.fetchedAtMs) / 1000;
       if (ageSec <= this.maxCacheAgeSec) {
-        return { ...this.lastGood, ageSec, fresh: true, fromCache: true };
+        return { ...this.lastGood, ageSec, fresh: false, fromCache: true };
       }
     }
     return null;

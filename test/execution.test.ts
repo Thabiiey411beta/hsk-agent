@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { Wallet } from 'ethers';
 import {
-  approveToken,
   assertWalletTestnet,
   executeSwap,
+} from '../src/execution.js';
+// Setup-only helpers moved to scripts/setup.ts in the SOUL-audit fix —
+// the agent's poll loop never calls them.
+import {
+  approveToken,
   getFaucetTokens,
   wrapHsk,
-} from '../src/execution.js';
+} from '../scripts/setup.js';
 import { minOutAfterSlippage } from '../src/quoter.js';
 
 function fakeWallet(chainId = 133n, overrides: Record<string, unknown> = {}): Wallet {

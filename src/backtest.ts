@@ -52,6 +52,11 @@ export interface BacktestResult {
   winRate: number;
   totalPnlUsdt: number;
   totalPnlPct: number;
+  /** Max peak-to-trough drawdown of the MTM equity curve, % — same
+   *  sampling method as mainnetReplay (sampled at every event price with
+   *  open positions marked to market), so v1 and mainnet numbers compare
+   *  like-for-like. */
+  maxDrawdownPct: number;
   signalsSeen: number;
   blocked: number;
   swapsReplayed: number;
@@ -69,6 +74,12 @@ export interface BacktestResult {
   /** Whether ATR sizing was enabled for this replay (it still only applies
    *  when >= 15 daily bars exist — see atrUsed). */
   atrSizing: boolean;
+  /** The trend gate in a backtest is PROXY ONLY, not validated: the live
+   *  gate reads 24h/7d observe() TWAPs, which have no historical series,
+   *  so the replay substitutes trailing-swap TWAP proxies (and a flat
+   *  24h-vs-7d slope in replayEvents). gateBlocked counts here do NOT
+   *  validate the live gate. */
+  trendGateNote: string;
 }
 
 export interface BacktestEvent {
@@ -145,8 +156,21 @@ export function replayEvents(
   let signalsSeen = 0;
   let atrUsed = false;
   const dailyBars = buildDailyBars(events.map((e) => ({ t: e.ts, price: e.priceLowFee })));
-  const atr = useAtr ? computeAtr(dailyBars) : null;
+  // NO full-series ATR: computing ATR once over all bars would let an entry
+  // size itself with volatility from days AFTER the trade (lookahead bias —
+  // the v1+ATR row in DESIGN.md was computed that way). ATR at entry time
+  // uses only bars from days strictly BEFORE the entry day (the live agent
+  // only ever sees bars built from swaps so far).
+  const trailingAtr = (today: string): number | null =>
+    useAtr ? computeAtr(dailyBars.filter((b) => b.day < today)) : null;
   let open: { entryPrice: number; sizeUsdt: number; entryTs: number; age: number; stopFraction: number } | null = null;
+  let peak = cfg.paperEquityUsdt;
+  let maxDrawdownPct = 0;
+  const sampleMtm = (price: number): void => {
+    const mtm = equity + (open ? (open.sizeUsdt * (price - open.entryPrice)) / open.entryPrice : 0);
+    peak = Math.max(peak, mtm);
+    if (peak > 0) maxDrawdownPct = Math.max(maxDrawdownPct, ((peak - mtm) / peak) * 100);
+  };
 
   for (let i = 0; i < events.length; i++) {
     const ev = events[i];
@@ -195,6 +219,7 @@ export function replayEvents(
         });
         open = null;
       }
+      sampleMtm(price);
       continue;
     }
     if (signal.score < cfg.minScore) continue;
@@ -205,14 +230,17 @@ export function replayEvents(
       const gate = checkTrendGate({ price, twap24h: ev.twapPrice, twap7d: ev.twapPrice });
       if (!gate.pass) {
         gateBlocked++;
+        sampleMtm(price);
         continue;
       }
     }
     // Sizing: ATR when available (1% risk, stop = 2x ATR), else the fixed
     // 2% stop + cap sizing. ATR size is additionally capped by the
     // score-scaled cap size so a strong signal never overrules the caps.
+    // The ATR here is trailing-only (bars before today) — see above.
     let sizeUsdt = 0;
     let stopFraction = cfg.stopLoss;
+    const atr = trailingAtr(today);
     if (atr !== null) {
       const a = sizeByAtr({
         equity,
@@ -249,6 +277,7 @@ export function replayEvents(
       });
       if (sizing.blocked) {
         blocked++;
+        sampleMtm(price);
         continue;
       }
       sizeUsdt = sizing.sizeUsdt;
@@ -257,10 +286,12 @@ export function replayEvents(
     const gate = checkRisk(risk, cfg, { dataOk: true, today });
     if (!gate.pass) {
       blocked++;
+      sampleMtm(price);
       continue;
     }
     risk.deployedToday += sizeUsdt;
     open = { entryPrice: price, sizeUsdt, entryTs: ev.ts, age: 0, stopFraction };
+    sampleMtm(price);
   }
   if (open) {
     const last = events[events.length - 1].priceLowFee;
@@ -276,6 +307,8 @@ export function replayEvents(
       pnlPct: Math.round(pnlPct * 10_000) / 100,
       reason: 'mark-to-market at end of replay (not a real exit)',
     });
+    open = null;
+    sampleMtm(last);
   }
   const wins = trades.filter((t) => t.pnlUsdt > 0).length;
   const losses = trades.filter((t) => t.pnlUsdt <= 0).length;
@@ -286,6 +319,7 @@ export function replayEvents(
     winRate: trades.length ? Math.round((wins / trades.length) * 1000) / 10 : 0,
     totalPnlUsdt: Math.round((equity - cfg.paperEquityUsdt) * 100) / 100,
     totalPnlPct: Math.round(((equity - cfg.paperEquityUsdt) / cfg.paperEquityUsdt) * 10000) / 100,
+    maxDrawdownPct: Math.round(maxDrawdownPct * 100) / 100,
     signalsSeen,
     blocked,
     swapsReplayed: events.length,
@@ -295,6 +329,8 @@ export function replayEvents(
     weights,
     trendGate: useGate,
     atrSizing: useAtr,
+    trendGateNote:
+      'trend gate applied via TWAP proxies (event trailing TWAP stands in for the 7d observe() TWAP; 24h-vs-7d slope flat by construction) — proxy only, not validated against the live observe() gate',
   };
 }
 
@@ -346,8 +382,17 @@ export function replayTPoolEvents(events: TPoolEvent[], cfg: AgentConfig): Backt
   let signalsSeen = 0;
   let atrUsed = false;
   const dailyBars = buildDailyBars(events.map((e) => ({ t: e.ts, price: e.price })));
-  const atr = computeAtr(dailyBars);
+  // Trailing-only ATR (same lookahead fix as replayEvents): bars from days
+  // strictly before the entry day.
+  const trailingAtr = (today: string): number | null => computeAtr(dailyBars.filter((b) => b.day < today));
   let open: { entryPrice: number; sizeUsdt: number; entryTs: number; age: number; stopFraction: number } | null = null;
+  let peak = cfg.paperEquityUsdt;
+  let maxDrawdownPct = 0;
+  const sampleMtm = (price: number): void => {
+    const mtm = equity + (open ? (open.sizeUsdt * (price - open.entryPrice)) / open.entryPrice : 0);
+    peak = Math.max(peak, mtm);
+    if (peak > 0) maxDrawdownPct = Math.max(maxDrawdownPct, ((peak - mtm) / peak) * 100);
+  };
 
   for (let i = 0; i < events.length; i++) {
     const ev = events[i];
@@ -387,6 +432,7 @@ export function replayTPoolEvents(events: TPoolEvent[], cfg: AgentConfig): Backt
         });
         open = null;
       }
+      sampleMtm(ev.price);
       continue;
     }
     if (signal.score < cfg.minScore) continue;
@@ -398,6 +444,7 @@ export function replayTPoolEvents(events: TPoolEvent[], cfg: AgentConfig): Backt
     }
     let sizeUsdt = 0;
     let stopFraction = cfg.stopLoss;
+    const atr = trailingAtr(today);
     if (atr !== null) {
       const a = sizeByAtr({ equity, entryPrice: ev.price, atr, perTradeCap: cfg.perTradeCap, dailyCap: cfg.dailyCap, deployedToday: risk.deployedToday });
       if (!a.blocked) {
@@ -429,6 +476,7 @@ export function replayTPoolEvents(events: TPoolEvent[], cfg: AgentConfig): Backt
     }
     risk.deployedToday += sizeUsdt;
     open = { entryPrice: ev.price, sizeUsdt, entryTs: ev.ts, age: 0, stopFraction };
+    sampleMtm(ev.price);
   }
   if (open) {
     const last = events[events.length - 1].price;
@@ -444,6 +492,8 @@ export function replayTPoolEvents(events: TPoolEvent[], cfg: AgentConfig): Backt
       pnlPct: Math.round(pnlPct * 10_000) / 100,
       reason: 'mark-to-market at end of replay (not a real exit)',
     });
+    open = null;
+    sampleMtm(last);
   }
   const wins = trades.filter((t) => t.pnlUsdt > 0).length;
   const losses = trades.filter((t) => t.pnlUsdt <= 0).length;
@@ -454,6 +504,7 @@ export function replayTPoolEvents(events: TPoolEvent[], cfg: AgentConfig): Backt
     winRate: trades.length ? Math.round((wins / trades.length) * 1000) / 10 : 0,
     totalPnlUsdt: Math.round((equity - cfg.paperEquityUsdt) * 100) / 100,
     totalPnlPct: Math.round(((equity - cfg.paperEquityUsdt) / cfg.paperEquityUsdt) * 10000) / 100,
+    maxDrawdownPct: Math.round(maxDrawdownPct * 100) / 100,
     signalsSeen,
     blocked,
     swapsReplayed: events.length,
@@ -463,6 +514,8 @@ export function replayTPoolEvents(events: TPoolEvent[], cfg: AgentConfig): Backt
     weights: 'tpool',
     trendGate: true,
     atrSizing: true,
+    trendGateNote:
+      'trend gate applied via trailing-swap TWAP proxies (5-swap for 24h, 20-swap for 7d) — proxy only, not validated against the live observe() gate',
   };
 }
 

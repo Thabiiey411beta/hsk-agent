@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { priceToken0PerToken1, spreadBps, tickToUsdtPerWhsk, twap } from '../src/math.js';
-import { scoreSignal } from '../src/signal.js';
+import { scoreSignal, scoreTPoolSignal } from '../src/signal.js';
 import { sizePosition } from '../src/sizing.js';
 import { checkRisk, newRiskState } from '../src/risk.js';
 import { Journal } from '../src/journal.js';
 import { buildEvents, replayEvents } from '../src/backtest.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
 import { SupraReader, type SupraContractLike } from '../src/supra.js';
-import { mkdtempSync } from 'node:fs';
+import { appendFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -122,6 +122,18 @@ describe('journal', () => {
     expect(all.length).toBe(2);
     expect(all[0].score).toBe(72);
     expect(j.tail(1)[0].type).toBe('decision');
+  });
+  it('a corrupt line does not make the whole journal unreadable (audit P2)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'hsk-journal-'));
+    const file = join(dir, 'j.jsonl');
+    const j = new Journal(file);
+    j.append({ type: 'signal', score: 72 });
+    appendFileSync(file, '{"type": "signal", "score": broken json\n', 'utf8');
+    j.append({ type: 'decision', action: 'no-trade' });
+    const all = j.readAll();
+    expect(all.length).toBe(2);
+    expect(all[0].score).toBe(72);
+    expect(all[1].type).toBe('decision');
   });
 });
 
@@ -247,5 +259,19 @@ describe('supra signal component', () => {
     expect(spreadOnly.components.spread).toBe(40);
     expect(spreadOnly.score).toBe(40);
     expect(spreadOnly.score).toBeLessThan(60);
+  });
+  it('non-finite prices score 0 / none, never a tradable NaN score (audit P2)', () => {
+    // NaN comparisons are all false, so without this guard a NaN score
+    // would sail past the `score < threshold` check downstream.
+    const nan = scoreSignal({ priceLowFee: NaN, priceHighFee: 78.2, twapPrice: 60, volumeTrend: 1 });
+    expect(nan.score).toBe(0);
+    expect(nan.direction).toBe('none');
+    const inf = scoreSignal({ priceLowFee: Infinity, priceHighFee: 78.2, twapPrice: 60, volumeTrend: 1 });
+    expect(inf.score).toBe(0);
+    const tpool = scoreTPoolSignal({ price: NaN, twap24h: 0.1, twap7d: 0.086, volumeTrend: 1 });
+    expect(tpool.score).toBe(0);
+    expect(tpool.direction).toBe('none');
+    const tpoolZero = scoreTPoolSignal({ price: 0, twap24h: 0.1, twap7d: 0.086, volumeTrend: 1 });
+    expect(tpoolZero.score).toBe(0);
   });
 });

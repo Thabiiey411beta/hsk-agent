@@ -172,6 +172,9 @@ describe('ReferenceMedianReader (stubbed fetch)', () => {
     const cached = await reader.read();
     expect(cached).not.toBeNull();
     expect(cached!.fromCache).toBe(true);
+    // A cached reading is stale by definition: fresh must be false, so it
+    // never scores (the agent only scores fresh readings).
+    expect(cached!.fresh).toBe(false);
     expect(cached!.price).toBeCloseTo(first!.price, 9);
     expect(cached!.ageSec).toBeCloseTo(240, 0);
     now = NOW_MS + 301_000; // +5m01s: cache expired
@@ -264,18 +267,23 @@ describe('Agent poll with the reference median (fakes)', () => {
   it('Supra stale + fresh median: signal uses the median (labelled), journal carries the label', async () => {
     const medianReader = new ReferenceMedianReader({ fetchFn: liveFetch(), nowMs: () => NOW_MS });
     const agent = new Agent({}, 'paper', join(journalDir(), 'j.jsonl'), new SupraReader(null, { contract: STALE_SUPRA, maxAgeSec: 86400, nowMs: () => NOW }), {
-      fetchTwap: async (_p, w) => twap(0.0868845, 0.0868845, w),
+      provider: { getNetwork: async () => ({ chainId: 133n }) } as unknown as import('ethers').JsonRpcProvider,
+      fetchTwap: async (_p, w) => twap(0.0815, 0.0815, w),
       fetchOldPools: async () => ({ low: 78.24, high: 54.18 }),
       fetchTPoolSwaps: async () => [],
       readVaultCapsFn: async () => CAPS,
       readVaultPoolKindFn: async () => 1,
+      readVaultPoolFn: async () => '0x840fa6e439F52cEa60dABec8BBB820DE80dDb542',
       referenceMedianReader: medianReader,
     });
     const out = await agent.poll();
     expect(agent.state.lastReferenceMedian?.price).toBeCloseTo(0.0806235, 9);
     expect(agent.state.lastSignal?.referenceSource).toBe('reference-median');
-    // Pool 0.0868845 vs median 0.0806235: +776 bps -> -776/1000 * 14 = -11.
-    expect(agent.state.lastSignal?.components.supra).toBe(-11);
+    // Pool 0.0815 vs median 0.0806235: +109 bps -> -109/1000 * 14 = -2.
+    // (The old frozen 0.0868845 was +776 bps vs the median — that now
+    // breaches R3 (>3%) and zeroes the reference instead; see the R3
+    // test in agent-integration.test.ts.)
+    expect(agent.state.lastSignal?.components.supra).toBe(-2);
     expect(agent.state.lastSignal?.score).toBe(0); // clamped, no trade
     expect(out.action).toMatch(/no trade — score 0 < 60/);
     const entries = agent.journal.readAll();

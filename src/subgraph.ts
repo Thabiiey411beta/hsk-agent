@@ -94,3 +94,23 @@ export function hourlySwapCounts(swaps: SwapRecord[], nowSec: number): { lastHou
   const prevHour = swaps.filter((s) => s.timestamp > nowSec - 7200 && s.timestamp <= nowSec - 3600).length;
   return { lastHour, prevHour };
 }
+
+/**
+ * Swap counts per 24h bucket for a pool — the volume-trend window since
+ * 2026-11-29 (research §4.4). The hourly window is dead on mainnet: 68%
+ * of hours in the last 30 days had zero swaps, so lastHour/prevHour was
+ * 0/0 (undefined) at the read. Same ratio shape, 24h windows instead:
+ * last 24h vs the prior 24h; both-zero -> 0 pts in the scorer.
+ */
+export function dailySwapCounts(swaps: SwapRecord[], nowSec: number): { lastDay: number; prevDay: number } {
+  const lastDay = swaps.filter((s) => s.timestamp > nowSec - 86400).length;
+  const prevDay = swaps.filter((s) => s.timestamp > nowSec - 172800 && s.timestamp <= nowSec - 86400).length;
+  return { lastDay, prevDay };
+}
+
+/** Age (seconds) of the newest swap in a list, null when there are no swaps. */
+export function lastSwapAgeSec(swaps: SwapRecord[], nowSec: number): number | null {
+  if (swaps.length === 0) return null;
+  const newest = Math.max(...swaps.map((s) => s.timestamp));
+  return Math.max(0, nowSec - newest);
+}

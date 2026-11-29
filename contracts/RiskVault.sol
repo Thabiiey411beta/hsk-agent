@@ -30,6 +30,22 @@ interface IPool {
 }
 
 contract RiskVault {
+    // Custom errors (cheaper + typed revert data vs require strings).
+    error CapOutOfBounds(string cap, uint256 value, uint256 max);
+    error CapsOutOfOrder(string first, string second);
+    error PositionAlreadyExists(bytes32 id);
+    error InvalidPool();
+    error InvalidPoolKind(uint8 kind);
+
+    // Hard ceilings for owner-set caps (bps). Drawdown 50%, daily loss 20%,
+    // per-trade 10% — the owner can tighten below these, never loosen above
+    // them. Daily deployment cap and stop-loss keep their own ceilings.
+    uint256 internal constant MAX_PER_TRADE_BPS = 1000;
+    uint256 internal constant MAX_DAILY_CAP_BPS = 10000;
+    uint256 internal constant MAX_STOP_LOSS_BPS = 1000;
+    uint256 internal constant MAX_DRAWDOWN_BPS = 5000;
+    uint256 internal constant MAX_DAILY_LOSS_BPS = 2000;
+
     address public owner;
     address public agent;
 
@@ -78,8 +94,7 @@ contract RiskVault {
     }
     mapping(bytes32 => Position) public positions;
 
-    event PoolSet(address indexed pool);
-    event PoolKindSet(uint8 indexed poolKind);
+    event PoolSet(address indexed pool, uint8 poolKind);
     event Anchored(uint256 indexed batchId, bytes32 indexed batchHash);
     event PositionRegistered(bytes32 indexed id, uint256 entryPrice, uint256 stopPrice);
     event ExitTriggered(bytes32 indexed id, uint256 twapPrice, uint256 spotPrice, uint256 stopPrice);
@@ -106,6 +121,7 @@ contract RiskVault {
         uint256 _maxDrawdownBps,
         uint256 _dailyLossLimitBps
     ) {
+        _validateCaps(_perTradeCapBps, _dailyCapBps, _stopLossBps, _maxDrawdownBps, _dailyLossLimitBps);
         owner = msg.sender;
         agent = _agent;
         perTradeCapBps = _perTradeCapBps;
@@ -116,26 +132,56 @@ contract RiskVault {
         emit CapsUpdated(_perTradeCapBps, _dailyCapBps, _stopLossBps, _maxDrawdownBps, _dailyLossLimitBps);
     }
 
+    /// @notice Validate a cap set: every cap in (0, ceiling], and the
+    /// ordering per-trade <= daily deployment cap, daily loss <= max
+    /// drawdown, stop-loss <= max drawdown. NOTE: per-trade cap is NOT
+    /// compared to the daily LOSS limit — a trade's size is not its loss
+    /// (the loss on a trade is bounded by its stop, not its size), so the
+    /// deployed caps (per-trade 1000, daily loss 500) are valid here.
+    function _validateCaps(
+        uint256 _perTradeCapBps,
+        uint256 _dailyCapBps,
+        uint256 _stopLossBps,
+        uint256 _maxDrawdownBps,
+        uint256 _dailyLossLimitBps
+    ) internal pure {
+        if (_perTradeCapBps == 0 || _perTradeCapBps > MAX_PER_TRADE_BPS)
+            revert CapOutOfBounds("perTradeCapBps", _perTradeCapBps, MAX_PER_TRADE_BPS);
+        if (_dailyCapBps == 0 || _dailyCapBps > MAX_DAILY_CAP_BPS)
+            revert CapOutOfBounds("dailyCapBps", _dailyCapBps, MAX_DAILY_CAP_BPS);
+        if (_stopLossBps == 0 || _stopLossBps > MAX_STOP_LOSS_BPS)
+            revert CapOutOfBounds("stopLossBps", _stopLossBps, MAX_STOP_LOSS_BPS);
+        if (_maxDrawdownBps == 0 || _maxDrawdownBps > MAX_DRAWDOWN_BPS)
+            revert CapOutOfBounds("maxDrawdownBps", _maxDrawdownBps, MAX_DRAWDOWN_BPS);
+        if (_dailyLossLimitBps == 0 || _dailyLossLimitBps > MAX_DAILY_LOSS_BPS)
+            revert CapOutOfBounds("dailyLossLimitBps", _dailyLossLimitBps, MAX_DAILY_LOSS_BPS);
+        if (_perTradeCapBps > _dailyCapBps)
+            revert CapsOutOfOrder("perTradeCapBps", "dailyCapBps");
+        if (_dailyLossLimitBps > _maxDrawdownBps)
+            revert CapsOutOfOrder("dailyLossLimitBps", "maxDrawdownBps");
+        if (_stopLossBps > _maxDrawdownBps)
+            revert CapsOutOfOrder("stopLossBps", "maxDrawdownBps");
+    }
+
     function setAgent(address _agent) external onlyOwner {
         agent = _agent;
         emit AgentSet(_agent);
     }
 
-    /// @notice Set the HSKSwap pool exitIfBreached() reads. Call setPoolKind
-    /// to match whenever the pool layout changes — a mismatched kind makes
-    /// the stop silently never fire (see poolKind docs).
-    function setPool(address _pool) external onlyOwner {
-        require(_pool != address(0), "pool zero");
+    /// @notice Set the HSKSwap pool AND its layout kind in ONE call.
+    /// Atomic on purpose: the old two setters (setPool, then setPoolKind)
+    /// left a window where a pool was paired with the wrong kind, and a
+    /// mismatched kind makes the stop silently never fire (see poolKind
+    /// docs). Kind is owner-attested (0 = demo USDT/WHSK 18/18,
+    /// 1 = tWHSK/tUSDT 18/6); the agent additionally checks poolKind == 1
+    /// before trading, so a wrong kind blocks trading rather than
+    /// mispricing the stop. There are no separate setters anymore.
+    function setPool(address _pool, uint8 _kind) external onlyOwner {
+        if (_pool == address(0)) revert InvalidPool();
+        if (_kind > 1) revert InvalidPoolKind(_kind);
         pool = _pool;
-        emit PoolSet(_pool);
-    }
-
-    /// @notice Set the pool layout kind (0 = demo USDT/WHSK 18/18,
-    /// 1 = tWHSK/tUSDT 18/6). Only 0 and 1 exist.
-    function setPoolKind(uint8 _kind) external onlyOwner {
-        require(_kind <= 1, "bad kind");
         poolKind = _kind;
-        emit PoolKindSet(_kind);
+        emit PoolSet(_pool, _kind);
     }
 
     /// @notice Anchor a journal batch hash on-chain (verifiability trail).
@@ -150,9 +196,13 @@ contract RiskVault {
 
     /// @notice Register a position for the permissionless stop. Prices are
     /// USDT per WHSK scaled by 1e18 (e.g. 78.24 USDT/WHSK = 78.24e18).
+    /// Reverts if the id already exists — re-registering would silently
+    /// discard the old entry/stop and reset exitTriggered, so an existing
+    /// position must be settled (exitIfBreached) before its id is reused.
     function registerPosition(bytes32 id, uint256 entryPrice, uint256 stopPrice) external onlyOwnerOrAgent {
         require(entryPrice > 0 && stopPrice > 0, "zero price");
         require(stopPrice < entryPrice, "stop must be below entry");
+        if (positions[id].exists) revert PositionAlreadyExists(id);
         positions[id] = Position({ entryPrice: entryPrice, stopPrice: stopPrice, exitTriggered: false, exists: true });
         emit PositionRegistered(id, entryPrice, stopPrice);
     }
@@ -235,9 +285,7 @@ contract RiskVault {
         uint256 _maxDrawdownBps,
         uint256 _dailyLossLimitBps
     ) external onlyOwner {
-        require(_perTradeCapBps <= 2500, "per-trade cap > 25%");
-        require(_dailyCapBps <= 10000, "daily cap > 100%");
-        require(_stopLossBps <= 1000, "stop-loss > 10%");
+        _validateCaps(_perTradeCapBps, _dailyCapBps, _stopLossBps, _maxDrawdownBps, _dailyLossLimitBps);
         perTradeCapBps = _perTradeCapBps;
         dailyCapBps = _dailyCapBps;
         stopLossBps = _stopLossBps;

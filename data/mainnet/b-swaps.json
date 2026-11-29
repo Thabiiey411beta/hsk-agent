@@ -1,0 +1,3121 @@
+{
+  "pool": "0xe4badb6cd5116cdd8c7afd09a1d0b8f41573da0c",
+  "fetched_at_utc": "2026-11-29T13:25:27.363Z",
+  "source": "https://graphnode.hashkeychain.net/subgraphs/name/hskswap",
+  "pool_snapshot": {
+    "id": "0xe4badb6cd5116cdd8c7afd09a1d0b8f41573da0c",
+    "feeTier": "3000",
+    "txCount": "393",
+    "liquidity": "4907074101340",
+    "sqrtPrice": "1651388353167171154216",
+    "token0": {
+      "id": "0xcf9bec9f2769ecc09107c58fa5eb0199d989a606",
+      "symbol": "B",
+      "decimals": "18"
+    },
+    "token1": {
+      "id": "0xf1b50ed67a9e2cc94ad3c477779e2d4cbfff9029",
+      "symbol": "USDT",
+      "decimals": "6"
+    }
+  },
+  "swap_count": 387,
+  "swaps": [
+    {
+      "id": "0xebcb1517bd0c72ae12af9a3eb1a42a531ca26f5f0472d35c7e8ec28dac6e038b-3",
+      "timestamp": "1769940097",
+      "tick": "-340702",
+      "amount0": "69.252118230406989082",
+      "amount1": "-0.873487",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5edcecaa00727ecb1fdbadb161acb08d6d5c5318435d66451173267dd468d01c-3",
+      "timestamp": "1769957025",
+      "tick": "-341097",
+      "amount0": "1.580214263988801599",
+      "amount1": "-0.002472",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x75da5ed508a5391f9bfe88a835875e6b55325f6f6199b4b637e04c9f13f7a314-9",
+      "timestamp": "1769957681",
+      "tick": "-341121",
+      "amount0": "0.099282010516714837",
+      "amount1": "-0.000152",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1c8b6648acefdf2497ccc6af1fb74db631f74a21b1712b121fba9f36796a45e8-20",
+      "timestamp": "1769957861",
+      "tick": "-341176",
+      "amount0": "0.221032371433045745",
+      "amount1": "-0.000337",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x60dad348a0abb32a1f52d12429a43cafa323944e5bf01356919cb9846569d31d-11",
+      "timestamp": "1769958295",
+      "tick": "-341224",
+      "amount0": "0.196300145447005479",
+      "amount1": "-0.000298",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x150a61505578bdf1423a0b328ddc8b53cc7442fd4f1d78b25a047776d02a46f6-6",
+      "timestamp": "1769958759",
+      "tick": "-341275",
+      "amount0": "0.208613541366571538",
+      "amount1": "-0.000315",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1c3e85c4756eacd81b14acb16713b09cb23eeb87d475a398bdb1751a13aa3e7d-6",
+      "timestamp": "1769960365",
+      "tick": "-341327",
+      "amount0": "0.209686742329530947",
+      "amount1": "-0.000315",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3f8f3b1b8e5d2faae318f16432fd9293d68f840244ddd6866f7cca2238252b76-6",
+      "timestamp": "1769961417",
+      "tick": "-341382",
+      "amount0": "0.225638916440579602",
+      "amount1": "-0.000337",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x713778d8ab99fc38125431f7437b5ca524ca4b1076396e7d9666559f5f394408-6",
+      "timestamp": "1769962275",
+      "tick": "-341432",
+      "amount0": "0.207189053016998318",
+      "amount1": "-0.000308",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe2094484776e704856dec16e7a845062ce1a262874767dec701ca8716bdd4d3f-9",
+      "timestamp": "1769962567",
+      "tick": "-341456",
+      "amount0": "0.097212445773629019",
+      "amount1": "-0.000144",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x038d4c2d4af2fa40b43ecc5edf0f4aedb64fb80ceb696073ee20e7620e53d271-6",
+      "timestamp": "1769964515",
+      "tick": "-341500",
+      "amount0": "0.17981194683008867",
+      "amount1": "-0.000265",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xda3df5ca7d4cc297cc4a2de3343891e2268665253ef7026ebb61cd0be946e7ec-19",
+      "timestamp": "1769964767",
+      "tick": "-341550",
+      "amount0": "0.207584521187116274",
+      "amount1": "-0.000305",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7b6e1e2bcd63feec7eb2a4020fc8808f1a7243c73e2666948fa6818d42d3d998-7",
+      "timestamp": "1769966285",
+      "tick": "-359479",
+      "amount0": "120",
+      "amount1": "-0.071781",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9257d0126072f3b9abea6d0b70c2bcdd2ea1f221f4f4a32ab6bd20a022ff203d-9",
+      "timestamp": "1769966293",
+      "tick": "-358881",
+      "amount0": "-5.950639677980632641",
+      "amount1": "0.001506",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x60b3a8286717aae74a230517602acd5eebcd08797a8b603f009db364b4714da9-12",
+      "timestamp": "1769966297",
+      "tick": "-358727",
+      "amount0": "-1.508165668020864452",
+      "amount1": "0.000397",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x535d01841511a76375447ab9652a8f770262f3666303f0a9ffa3aa9d421caa7a-10",
+      "timestamp": "1770001399",
+      "tick": "-358604",
+      "amount0": "-1.19367935115015914",
+      "amount1": "0.000318",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x27393e0a6246dbd3cc83b28266703c6113608c57c8308f3b71f7bd2e1bef7834-9",
+      "timestamp": "1770032113",
+      "tick": "-358515",
+      "amount0": "-0.856952309560515213",
+      "amount1": "0.000231",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x4b3d2b8ef9bdc181961a2bfe7ca0a3dc55896573f2ac9ce3109e827d26b88fd2-7",
+      "timestamp": "1770161289",
+      "tick": "-358435",
+      "amount0": "-0.77956977831766486",
+      "amount1": "0.000212",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0554aab48a86a4ee67aae96c2e142f058911e1bce4e73a784144694d503060b3-9",
+      "timestamp": "1770180229",
+      "tick": "-358351",
+      "amount0": "-0.817203424069956475",
+      "amount1": "0.000224",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf048a656160595ec433762f4840717137b863b1872acc0133c37a54458933c23-6",
+      "timestamp": "1770310709",
+      "tick": "-358514",
+      "amount0": "1.590391077502520902",
+      "amount1": "-0.00043",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8535cd3d2f76ee709e8e1458966e0d64480a5683593ec19d61a98f8464afcf5c-22",
+      "timestamp": "1770312195",
+      "tick": "-358594",
+      "amount0": "0.788867599778576829",
+      "amount1": "-0.000211",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x850f333ab2d99343be41e6aa7de267f038b3523ff1f472510d9b8bce5f05bdcf-6",
+      "timestamp": "1770322935",
+      "tick": "-358677",
+      "amount0": "0.825869218957670767",
+      "amount1": "-0.000219",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf521203a1d2fcde877d9d1637174cf64bb22b6ae0fce8f2cbc17f20e1f4d3e3e-15",
+      "timestamp": "1770333215",
+      "tick": "-358803",
+      "amount0": "1.25181131367095839",
+      "amount1": "-0.000328",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1571973b34dcee1c1abddce9bf97634db1a840f4778ad150274a59ab13c843fe-6",
+      "timestamp": "1770336327",
+      "tick": "-358884",
+      "amount0": "0.812144056011054247",
+      "amount1": "-0.000211",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5914489729a6ba60f5dc28d5720dcd852721780bb899d04dccc5501f7f36728c-6",
+      "timestamp": "1770337543",
+      "tick": "-358998",
+      "amount0": "1.143047943198619622",
+      "amount1": "-0.000294",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5671ba8d298d19ea5ad36626007a47e3ef43e1c54ff753c9dabfca20fe240274-6",
+      "timestamp": "1770337811",
+      "tick": "-359074",
+      "amount0": "0.768555110116009219",
+      "amount1": "-0.000196",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x77bdb10cf5fc428677571cf9ef23b492bbe2ad890f62d586240648b94a54ecbf-18",
+      "timestamp": "1770341647",
+      "tick": "-359111",
+      "amount0": "0.375975370067429846",
+      "amount1": "-0.000095",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc626d172e9e30f34b70374b2cfb769b10afc058dee42c2c8c06786535f18a0ec-6",
+      "timestamp": "1770351987",
+      "tick": "-359185",
+      "amount0": "0.753195864740929265",
+      "amount1": "-0.00019",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xdc52998f76335e64c9a6ae97c22a144b69c2e3df47ef9eab23f8f86638217564-9",
+      "timestamp": "1770378011",
+      "tick": "-359096",
+      "amount0": "-0.904270879195060238",
+      "amount1": "0.00023",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x828009919f39497d4e34228a6a76a90a35077ab43cd5e04bd85e458db7eef842-22",
+      "timestamp": "1770502323",
+      "tick": "-359007",
+      "amount0": "-0.896249765301938385",
+      "amount1": "0.00023",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x09584318a579bbc969ceed9c5a9d41567326aab9ca94362b2c166ee04ee89d40-3",
+      "timestamp": "1770510417",
+      "tick": "-358918",
+      "amount0": "-0.88833490416076048",
+      "amount1": "0.00023",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd996a70204a03b28504b2ed6ac86bac39af1ae6941f5823a319d880dad3546a2-9",
+      "timestamp": "1770519099",
+      "tick": "-358795",
+      "amount0": "-1.228281419668935599",
+      "amount1": "0.000321",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5623bb13d3bfe12cf2fe2a65e556671c4f6077c07ef876c707e11f366d8a5fd4-17",
+      "timestamp": "1770521973",
+      "tick": "-358698",
+      "amount0": "-0.960497934313122763",
+      "amount1": "0.000254",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe76a78b739773d0b81d306bbd404293f8561d0c70b0b4fc0f91dd7a7020e8544-9",
+      "timestamp": "1770556137",
+      "tick": "-358614",
+      "amount0": "-0.83520582380660758",
+      "amount1": "0.000223",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa371e354e4e7c6a18eb7656a83f90172d4023f9ff3f74f8f30cd2b4eb6f2b20b-3",
+      "timestamp": "1770815025",
+      "tick": "-358650",
+      "amount0": "0.361853893501846482",
+      "amount1": "-0.000096",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc1bf10ac659ea708a7ce54f9871192c6acaef3d6a7a27bfcc28db9d62bdd2861-3",
+      "timestamp": "1771486131",
+      "tick": "-358716",
+      "amount0": "0.651223320615055744",
+      "amount1": "-0.000172",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd4ea9cd62d89a1c0eb4ed7fca1097fdee0ce8a0fbced5a0073d84943ca627778-6",
+      "timestamp": "1771667951",
+      "tick": "-358798",
+      "amount0": "0.812839339339943123",
+      "amount1": "-0.000213",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0cb8d14f555adcfb3cf284d9666b731af8fbac7e70564bc056c8322ea98469a7-3",
+      "timestamp": "1771824857",
+      "tick": "-358875",
+      "amount0": "0.776187457213268206",
+      "amount1": "-0.000202",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x738084ca2f83365d4a6a8de1ad8041c77fb886a59fe347ae63aef6494f8db220-3",
+      "timestamp": "1771828891",
+      "tick": "-358937",
+      "amount0": "0.619302653027827698",
+      "amount1": "-0.00016",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x800b2c1f01c8fa54c963a22789ba78d0609d9970230df8d9c6ab81d90ea61412-3",
+      "timestamp": "1771904863",
+      "tick": "-358993",
+      "amount0": "0.56479090878907626",
+      "amount1": "-0.000145",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x93a2604c69c0de8edaed7f751f43ffd5f0040c7633eb71aefecd8e009669095a-14",
+      "timestamp": "1772002233",
+      "tick": "-358898",
+      "amount0": "-0.956522392383741419",
+      "amount1": "0.000248",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8173f15005a019c858749ba89606b08f3e254c4926c27ab58f2a25c8896e5817-13",
+      "timestamp": "1772012895",
+      "tick": "-358779",
+      "amount0": "-1.183881500866416222",
+      "amount1": "0.00031",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb074b59e5ee8108a9de291adf1346c447e8169a54b6648badbd470457c69c902-3",
+      "timestamp": "1772012991",
+      "tick": "-358687",
+      "amount0": "-0.917445071878264458",
+      "amount1": "0.000243",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x72dff17f0379ed9d607edc68793430b15c9f64a167d0c5911fd6ea9975f22864-3",
+      "timestamp": "1772014129",
+      "tick": "-358569",
+      "amount0": "-1.155488399703350568",
+      "amount1": "0.000309",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa041043367c8451aa440b30009770646190299742635f5de8ccd0627a866ba2d-11",
+      "timestamp": "1772021993",
+      "tick": "-358475",
+      "amount0": "-0.931721076909395814",
+      "amount1": "0.000252",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfaf247bd66d180f37e3355842fd0044e39d06f8de592e8113cf643c118f51e6d-11",
+      "timestamp": "1772030325",
+      "tick": "-358381",
+      "amount0": "-0.915622157849724765",
+      "amount1": "0.00025",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x36815645a92cff5815a0598fb79273598ba8eb9b7413845c64037b6067196b4f-3",
+      "timestamp": "1772036959",
+      "tick": "-358329",
+      "amount0": "-0.503776497197792495",
+      "amount1": "0.000139",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe7659759278b80f5a6fc52c7e62ccb9b34085e09fef9db0f0fd80269c837d73a-3",
+      "timestamp": "1772038311",
+      "tick": "-358158",
+      "amount0": "-1.660614800062376173",
+      "amount1": "0.000462",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd88b86a20705c8bd2678f8e7ba9bb5bef663ba853fa33b4eaf986909ec219fef-13",
+      "timestamp": "1772051667",
+      "tick": "-358074",
+      "amount0": "-0.801972184244961876",
+      "amount1": "0.000226",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x09a5d97d8145bb08c30692214282dd23541aa1d7b9c60357c772d30873cfcb6c-9",
+      "timestamp": "1772053737",
+      "tick": "-357982",
+      "amount0": "-0.883292123275795783",
+      "amount1": "0.000251",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xafaec3207acbf147757887c0f006456605a4d165782c2ea73df3acc1f2711200-3",
+      "timestamp": "1772063155",
+      "tick": "-357898",
+      "amount0": "-0.798506896532972634",
+      "amount1": "0.000229",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6c88e23a7f3d5386ed80b73b5c2b271f0f66bf6f75a2670c7541265d92cf7425-9",
+      "timestamp": "1772076001",
+      "tick": "-357791",
+      "amount0": "-1.019858046298150702",
+      "amount1": "0.000295",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x77c5af4d6e65cbbfee0a868405afd484ab17654da5decf41efa2a854be64f51b-9",
+      "timestamp": "1772085903",
+      "tick": "-357621",
+      "amount0": "-1.604484714315528778",
+      "amount1": "0.000471",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6a0d28552932c4c0277990225b80d8e704ccb3579ab0a7154c335bc3611f154a-3",
+      "timestamp": "1772085915",
+      "tick": "-357583",
+      "amount0": "-0.348735372482814371",
+      "amount1": "0.000104",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2d0c9883ba02f76500a79cb25a626a1025fb90b5832b5aeabe7aa1d367097d5c-9",
+      "timestamp": "1772086253",
+      "tick": "-357472",
+      "amount0": "-1.038474588910924513",
+      "amount1": "0.00031",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0d4ab479ae9a2587cca7c79306794db2ae52a3ca54a76a1a803c907e8596c82e-3",
+      "timestamp": "1772098375",
+      "tick": "-357537",
+      "amount0": "0.602076661371562893",
+      "amount1": "-0.000179",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x64c59652bb72f8e6a66461d2652506dbd63933c8b9d0527874d2ae8d1d6dba9d-6",
+      "timestamp": "1772123469",
+      "tick": "-357645",
+      "amount0": "1.022082219142241328",
+      "amount1": "-0.000301",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd48d5b12a912031396a5f7b7b325f974a319eef71ec4e55e9f4199670b1a48dc-3",
+      "timestamp": "1772150921",
+      "tick": "-357712",
+      "amount0": "0.633698597530646654",
+      "amount1": "-0.000185",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc30bee65d3d84686deefe9585fa8006e1607a76091a91fa2d241f0068edfd045-15",
+      "timestamp": "1772152315",
+      "tick": "-357787",
+      "amount0": "0.703324600534201939",
+      "amount1": "-0.000204",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x894a17df4020de735958c39618288d8c05eaca479bb7e00393ce3f47ed67a08a-16",
+      "timestamp": "1772154191",
+      "tick": "-357702",
+      "amount0": "-0.80361199542828916",
+      "amount1": "0.000235",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa9b035d76536c32644a9aee7581da603529c12003fd5716c33b8c48a6474aa21-3",
+      "timestamp": "1772214967",
+      "tick": "-357826",
+      "amount0": "1.181601337095995188",
+      "amount1": "-0.000342",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2379c2e03ec233e5ada9472cea4b2e141c3bb09c43462490b31dd814d2e7b26d-3",
+      "timestamp": "1772216731",
+      "tick": "-357918",
+      "amount0": "0.877112711915476194",
+      "amount1": "-0.000251",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x29b11b3bd8752dd54a277e5c5a6bbfe9c7f3d40372ed3a17188f20b18135c774-9",
+      "timestamp": "1772218975",
+      "tick": "-357953",
+      "amount0": "0.337080751657880069",
+      "amount1": "-0.000096",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa7e92826196287e5687f55e7ae515251859820432ce7f23afbee90593b65dec0-3",
+      "timestamp": "1772223155",
+      "tick": "-358068",
+      "amount0": "1.098273989705399504",
+      "amount1": "-0.00031",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6c819a4aec316562d31746ba17cf6b08d63222e538f3a27d94c37b1752ba0a07-3",
+      "timestamp": "1772223351",
+      "tick": "-358160",
+      "amount0": "0.891195777517504896",
+      "amount1": "-0.000249",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x586ee943cdfc887f800d4f3fe9b7faa8db7c7fbdae7b7b0b1987e55b4957ab86-3",
+      "timestamp": "1772223535",
+      "tick": "-358380",
+      "amount0": "2.13867588229991556",
+      "amount1": "-0.000589",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbaa3f82e1a387b5f2afce33e4f58e63116cd23492d6c6856857803b56e520ffb-9",
+      "timestamp": "1772228723",
+      "tick": "-358412",
+      "amount0": "0.312710810920549759",
+      "amount1": "-0.000085",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa87c1096f4620ce1abc8daca8e6b3a95b4520ddc5313642f21f904774104f080-3",
+      "timestamp": "1772231721",
+      "tick": "-358482",
+      "amount0": "0.682162694450980264",
+      "amount1": "-0.000184",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1ff8173cdb91534e251d92065873e51e1a80e333f00d08d7af675eadfc7f81b4-3",
+      "timestamp": "1772231929",
+      "tick": "-358538",
+      "amount0": "0.55410193890299328",
+      "amount1": "-0.000149",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7cc409e2c0c523cbe39374ad21c0c007d944780b9eb6a2bf2f9491d6d205c209-24",
+      "timestamp": "1772453443",
+      "tick": "-358621",
+      "amount0": "0.821238551999026585",
+      "amount1": "-0.000219",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x912645439630c343ddee8a7da73b9829df7f2fdf9929d7e92f89385f16ac75b8-9",
+      "timestamp": "1772571663",
+      "tick": "-358536",
+      "amount0": "-0.836219583122083277",
+      "amount1": "0.000225",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd6fa13559abf1cb4a272c1db85068127575cda6ac32d0b6f3833cdf2e3f040a4-3",
+      "timestamp": "1772614627",
+      "tick": "-358421",
+      "amount0": "-1.130948504137604563",
+      "amount1": "0.000307",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd07f6df775d41805a9868cfd92eb65f0d962f09d65b2dacc06464ed78e47e74e-7",
+      "timestamp": "1772624671",
+      "tick": "-358260",
+      "amount0": "-1.567418290533430657",
+      "amount1": "0.000432",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x15608f5f33ee62072f6370b3287ba9cafab9f061c4c476a433d814ab885fee08-9",
+      "timestamp": "1772629521",
+      "tick": "-358115",
+      "amount0": "-1.392891868420823233",
+      "amount1": "0.00039",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x126c83104ef2e05e434144b575be9e032237a130d68c88ae74a27fd51f961599-9",
+      "timestamp": "1772632293",
+      "tick": "-357981",
+      "amount0": "-1.288653452095154296",
+      "amount1": "0.000366",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x27b974e79fef41509de98d25e67ad96ff62e6d14b05d8faa789ff8d5bc3e174e-3",
+      "timestamp": "1772634445",
+      "tick": "-357924",
+      "amount0": "-0.547011208267130933",
+      "amount1": "0.000157",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x24ee069e00d189b792188722c5011956cbfadecffd32a41944b7c173ffe19a78-9",
+      "timestamp": "1772648197",
+      "tick": "-357786",
+      "amount0": "-1.305657059869878635",
+      "amount1": "0.000378",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x25159be7e642554fb5289698ad57292b2148702d0aa447f6142b3a90f41e3fd1-12",
+      "timestamp": "1772672661",
+      "tick": "-357859",
+      "amount0": "0.690936404330006511",
+      "amount1": "-0.000199",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x33b5bc62629fd7db4a6fd9cd3e0155734cc4c3b8a6f9e9dbc3c100d9d0712f7b-11",
+      "timestamp": "1772675669",
+      "tick": "-357937",
+      "amount0": "0.743104893114942026",
+      "amount1": "-0.000212",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfdb8ae978146514d15829c591a875e7f72128ee2cdb2a0f60c697d85c4bb38f8-12",
+      "timestamp": "1772677225",
+      "tick": "-358009",
+      "amount0": "0.697910902030962241",
+      "amount1": "-0.000198",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa74d367f93657a76ec3959b9fe8a3661233eb4172aa93d4244957daaa2a3aaae-3",
+      "timestamp": "1772678897",
+      "tick": "-358082",
+      "amount0": "0.698923332654372526",
+      "amount1": "-0.000196",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x65587833e474fe51447c36fb19be9c0bf2fafb3507373156b59b85b5a6eea126-9",
+      "timestamp": "1772681255",
+      "tick": "-358118",
+      "amount0": "0.34279520662750695",
+      "amount1": "-0.000096",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x24746ae972916e2ff16e0e3672b364c6d2d1b66e07f763ba68cba148cd0969bb-19",
+      "timestamp": "1772754285",
+      "tick": "-358029",
+      "amount0": "-0.848272631550811014",
+      "amount1": "0.00024",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x476f08ff9907e87d23135a1b5b1ca5b33062e1d68f97306e2ef57c1a31fa1c8c-23",
+      "timestamp": "1772813783",
+      "tick": "-358188",
+      "amount0": "1.526199257844885993",
+      "amount1": "-0.000427",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x31febf3146d65846702c13393cfc184e65722633e78a690be13ed7b5ea97a9fd-3",
+      "timestamp": "1772820823",
+      "tick": "-358282",
+      "amount0": "0.912094021544177256",
+      "amount1": "-0.000252",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7b12643c9093117152b220b2023a7b5d095a992cc9dbaf584b87aa9292468b42-3",
+      "timestamp": "1772822125",
+      "tick": "-358364",
+      "amount0": "0.805238777955698346",
+      "amount1": "-0.00022",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5ca9b7de45e3a50cd7e460e68def0b2d9899a6c2d54344c31cee2d90b1e99b4d-3",
+      "timestamp": "1772825089",
+      "tick": "-358453",
+      "amount0": "0.865268535288062193",
+      "amount1": "-0.000235",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x447d4697af13679bb79a1234059b1abdd0b0a920ff710f9dbf6b93bf7086dccf-3",
+      "timestamp": "1772836997",
+      "tick": "-358345",
+      "amount0": "-1.044995475208391532",
+      "amount1": "0.000286",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa4be78c6939ce184264fbc659d48d412a03481f32ef0885a788d1fc1c6d2ebb7-3",
+      "timestamp": "1772837059",
+      "tick": "-358261",
+      "amount0": "-0.824378519677865775",
+      "amount1": "0.000228",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7bf295e39bd854477392fc6d19e38d4b23413ca7cf38d48c22a40097a58d3f1c-19",
+      "timestamp": "1772837273",
+      "tick": "-358181",
+      "amount0": "-0.767210531538938477",
+      "amount1": "0.000214",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x564265cd1e74d4cb0c1377156424762c5d0b103bae45aa8a679b87604bf4a886-17",
+      "timestamp": "1772837601",
+      "tick": "-358097",
+      "amount0": "-0.81097971844955107",
+      "amount1": "0.000228",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8672ae8547a5f5cfe93ba284ba347dfd92ab5450bb05e30d61dbf30427ee508c-7",
+      "timestamp": "1772842285",
+      "tick": "-358028",
+      "amount0": "-0.662974950906275328",
+      "amount1": "0.000188",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xacf11e32535832e642fc1f14e6bead7560746ba5a679a860a6cc32b5aa73afe5-3",
+      "timestamp": "1772842771",
+      "tick": "-357952",
+      "amount0": "-0.721556244778319234",
+      "amount1": "0.000206",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x534c84d7e37faa661097b630a0d162649acfc6a03e40a2990c3904046052bbce-3",
+      "timestamp": "1772842827",
+      "tick": "-357920",
+      "amount0": "-0.311571644905811851",
+      "amount1": "0.00009",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x39cc69e77de68e5166893d49c4078eca4d2a256c1e0229ada70416f7089c7585-3",
+      "timestamp": "1772843789",
+      "tick": "-357828",
+      "amount0": "-0.873247065596012894",
+      "amount1": "0.000252",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x153aea05c54276dd2f07eaeb230a33603de8f116759d5efcea08eec03920d37c-3",
+      "timestamp": "1772843989",
+      "tick": "-357748",
+      "amount0": "-0.751968635577229656",
+      "amount1": "0.000219",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x179882c54eca8bddc3e63636e19990e46393069963fd955bf3d2fb4ed6136f6c-6",
+      "timestamp": "1772844605",
+      "tick": "-357834",
+      "amount0": "0.811266940960284799",
+      "amount1": "-0.000234",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe8b3216c63cad88d47c004a0734e9f2cf98bf9be64a0e0efc82ced1a2002ce8a-6",
+      "timestamp": "1772844677",
+      "tick": "-357914",
+      "amount0": "0.761526408098074693",
+      "amount1": "-0.000218",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xeba1c5f87e867b7a78e6b111770cc00877291e776e1c02516c6f6cb0ec3062d2-21",
+      "timestamp": "1772851621",
+      "tick": "-357802",
+      "amount0": "-1.062891991663285052",
+      "amount1": "0.000307",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x22992a284a08add1253ec8f6febc456ec3cbe6110e1c965ad63f070b3ec64e13-3",
+      "timestamp": "1772851689",
+      "tick": "-357748",
+      "amount0": "-0.513269507560506109",
+      "amount1": "0.00015",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9664984fcf61a5c60b4768653b53401098d55e19db7722b88cfd05a602faf16f-23",
+      "timestamp": "1772861733",
+      "tick": "-357816",
+      "amount0": "0.646802299054094959",
+      "amount1": "-0.000187",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x167912cc0af42fe0b3a05736ffec2096f8b2dce35782c8afcb29a93845694c7d-3",
+      "timestamp": "1772862161",
+      "tick": "-357880",
+      "amount0": "0.613172506769220363",
+      "amount1": "-0.000176",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x63594a2c1612895c01d7cda54ad0d6b96873dfc15acdce7b021eeec4067453d9-13",
+      "timestamp": "1772869267",
+      "tick": "-357948",
+      "amount0": "0.651686481379237258",
+      "amount1": "-0.000186",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0667f31dafdc7326d46b20522525a12ee79f0e11dd1bdcaa6fb3ae6008ce6075-3",
+      "timestamp": "1772911699",
+      "tick": "-358009",
+      "amount0": "0.582073402852547205",
+      "amount1": "-0.000165",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x37bd1cabe4561bc047a3c95810e93badd8ffb4647a23b42530bc436d8620e4e0-3",
+      "timestamp": "1773026109",
+      "tick": "-357909",
+      "amount0": "-0.957902875322354192",
+      "amount1": "0.000274",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc612f6a2fdfb137f4445eae9ef0b4faa9076bda1f3ab24787e0a8850c4a92704-13",
+      "timestamp": "1773109621",
+      "tick": "-357842",
+      "amount0": "-0.629824656956749216",
+      "amount1": "0.000182",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xed19dde8d91e98bcd8429cc46a7ab80c05479a11a26d973d0d5a5043ff9191d8-3",
+      "timestamp": "1773109831",
+      "tick": "-357780",
+      "amount0": "-0.594659083755738254",
+      "amount1": "0.000173",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3d612dffd76913b37a1cc0786bac36db367b847020183dd94f93e742de0976ce-12",
+      "timestamp": "1773233937",
+      "tick": "-357882",
+      "amount0": "0.976496054778513421",
+      "amount1": "-0.000281",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3bd7325afc5db2640c0b7ea41b52e0dd39d19a4a4fa2f69325e3bc7a75daae42-3",
+      "timestamp": "1773270493",
+      "tick": "-357972",
+      "amount0": "0.860427870118676275",
+      "amount1": "-0.000245",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfd2d9d4760b310c692b0925d90511cd67c235c8ecfcc097c112cfcd53d47f346-9",
+      "timestamp": "1773274009",
+      "tick": "-357889",
+      "amount0": "-0.790770912788192905",
+      "amount1": "0.000227",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x99b10d292992b961e4c4b42a91fb47dc7aef5841b98d31e4baed8673f889e122-13",
+      "timestamp": "1773302807",
+      "tick": "-357941",
+      "amount0": "0.494327598235580929",
+      "amount1": "-0.000141",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x289f9847415c43c94ee3de4a4d119ab0a797141767b800a39146422d08c2c4a8-6",
+      "timestamp": "1773319991",
+      "tick": "-358052",
+      "amount0": "1.06464263061731424",
+      "amount1": "-0.000301",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1d7e583d02262e1362438006b3fdca0a93de88e996b3f91e557861b6fed7af48-19",
+      "timestamp": "1773446523",
+      "tick": "-357965",
+      "amount0": "-0.835718555511624629",
+      "amount1": "0.000238",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3c1c403226c68e591e6e0a4c4a9c4631c8c05fc0effed4c748f1cbc4dee9cfaa-29",
+      "timestamp": "1773446601",
+      "tick": "-357869",
+      "amount0": "-0.911962387952658164",
+      "amount1": "0.000262",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9d608809cdf7e6bce4f5504bf848fd76669f1463107685bace1a3b9e1cbe7726-3",
+      "timestamp": "1773452147",
+      "tick": "-357932",
+      "amount0": "0.598380224429737702",
+      "amount1": "-0.000171",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb1ff9a94b02ac6abe949fca7b45e018c4fb9bf0993872c198ce47f1ddf3ab533-3",
+      "timestamp": "1773454603",
+      "tick": "-357992",
+      "amount0": "0.574431671470777931",
+      "amount1": "-0.000163",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1909ce774f17e0f08605d0db772f2bbfa708c6ff00679e484fc6e09e8d871410-3",
+      "timestamp": "1773503575",
+      "tick": "-358046",
+      "amount0": "0.524017170671387492",
+      "amount1": "-0.000148",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3d0412517eeaeb8adab393c3036dec6052bd2ba30eea230f7385be8dc63ba176-3",
+      "timestamp": "1773506057",
+      "tick": "-357958",
+      "amount0": "-0.845758124819559519",
+      "amount1": "0.000241",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd64cc13669812930e60583be72c1d7d72a8559c6cc2ddcc1270d86d85daef674-15",
+      "timestamp": "1773527797",
+      "tick": "-357872",
+      "amount0": "-0.817461601093506723",
+      "amount1": "0.000235",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3407fb653656221f2b2b9b035b4658de8fcb17dbda5f0e6bc9a94c983d316fc3-6",
+      "timestamp": "1773529409",
+      "tick": "-357952",
+      "amount0": "0.760925021939969366",
+      "amount1": "-0.000217",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa711fa61c4775c1d02dd0b836eba535b2364d43ee9e823e38339765c26dc6f85-3",
+      "timestamp": "1773533933",
+      "tick": "-358008",
+      "amount0": "0.536168568327871437",
+      "amount1": "-0.000152",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1cf97738f6be069ce82499ea6cf81287703621eb2689c59e8d25ddf4f2cf5fcd-3",
+      "timestamp": "1773802275",
+      "tick": "-357958",
+      "amount0": "-0.724541013950826042",
+      "amount1": "0.000207",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe2c9ef26fa0c140a1658dcd71c338b97723daffbc5d9e5dd5db2cd1c7ae77ddd-6",
+      "timestamp": "1773881875",
+      "tick": "-358023",
+      "amount0": "0.950743416312542692",
+      "amount1": "-0.000269",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9238983ca7256fbc0b548397bcc90ba8f8140939de194c123d79f7881e61ee8f-3",
+      "timestamp": "1773883379",
+      "tick": "-358086",
+      "amount0": "0.917745733647126067",
+      "amount1": "-0.000258",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa4316a4c7122110c085959c20f62a92731d6fbe6bfcd287a2da5d48f46c47fd5-19",
+      "timestamp": "1773929573",
+      "tick": "-358183",
+      "amount0": "1.43333600351057916",
+      "amount1": "-0.0004",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x58311fae818683fd26256509b783f117d6cb595d6bf6725cf599cdbb0c3ba8c4-3",
+      "timestamp": "1773930421",
+      "tick": "-358272",
+      "amount0": "1.313116952735831035",
+      "amount1": "-0.000363",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x32627cb083e98c0a5d62cecc76a83cc324f4bae38c5d21de6fde6f7d89990639-9",
+      "timestamp": "1773930561",
+      "tick": "-358313",
+      "amount0": "0.611469223897600359",
+      "amount1": "-0.000168",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5b949c5cf7b2b1cdc67d6914304806b3d956aa60ef5b43a313db1d045ad93a2d-12",
+      "timestamp": "1773930707",
+      "tick": "-358412",
+      "amount0": "1.462899906310784603",
+      "amount1": "-0.000399",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x14eaffac4abb09a54ae8eff1c6d37d027c26489ba0830c999dd8ce999c3a1269-15",
+      "timestamp": "1773932971",
+      "tick": "-358507",
+      "amount0": "1.424590305265651697",
+      "amount1": "-0.000385",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x952a03d8044739c1073c731a4b116a8b419d3ec44253021f6e74ff89faeb70a9-3",
+      "timestamp": "1773934447",
+      "tick": "-358631",
+      "amount0": "1.866918916597157054",
+      "amount1": "-0.000499",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9ee9f2626738b2a3ec257a537432b15cb5d9af64b8a0e831c1b8025c0a3eccec-6",
+      "timestamp": "1773936007",
+      "tick": "-358718",
+      "amount0": "1.306083932752307386",
+      "amount1": "-0.000345",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0574fc6c1ec1170444ac14e2b2944fffd15948906962545cac03cbf02924fe45-9",
+      "timestamp": "1773943631",
+      "tick": "-358751",
+      "amount0": "0.505849640841991671",
+      "amount1": "-0.000133",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3d810925d4584b7c8702f1a67dd73a3ec1746baa77cefd12015f2bb764045a0f-6",
+      "timestamp": "1773944681",
+      "tick": "-358834",
+      "amount0": "1.25570600712673859",
+      "amount1": "-0.000328",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0df8809efd4f66d88ce73d78b11369559897ab3184136595ba099b7e1df4bced-6",
+      "timestamp": "1773949139",
+      "tick": "-358887",
+      "amount0": "0.810635295929349979",
+      "amount1": "-0.00021",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x520ee169d8bc3481930b33aa58a54d8371f00f0448febb4f3f40434b383ef217-6",
+      "timestamp": "1773955937",
+      "tick": "-358943",
+      "amount0": "0.863786031408402914",
+      "amount1": "-0.000223",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x49856a9aeea10f2116448e8f0ea6b61d69b108322534fbe05cc1f26be4a7623a-3",
+      "timestamp": "1773956621",
+      "tick": "-358767",
+      "amount0": "-2.674973474840963662",
+      "amount1": "0.0007",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x62f3ff73c49aadaf7349cec437d022f74cf433de9a5607db3e6bbc6c620a2d58-3",
+      "timestamp": "1774004703",
+      "tick": "-358667",
+      "amount0": "-1.517840321625217246",
+      "amount1": "0.000403",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x01cdfaa6b22f3ea91f8507b57786c057dd370a54d81de1409e8f4959860394c0-25",
+      "timestamp": "1774004707",
+      "tick": "-358605",
+      "amount0": "-0.927375707037278052",
+      "amount1": "0.000248",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x86170c40f8e179ea8aee50577b7079c82b367ef64fd4ce8f3cda3f131a06b16d-9",
+      "timestamp": "1774004815",
+      "tick": "-358524",
+      "amount0": "-1.218989696374750609",
+      "amount1": "0.000328",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8f0d359ab868c07f6dab4224109e2effd03ba9a744bb84cb40538d8d0424a14b-6",
+      "timestamp": "1774005107",
+      "tick": "-358579",
+      "amount0": "0.832829155919658578",
+      "amount1": "-0.000223",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8ba48de738ac575ef6a9ef46355dd657329760b50f282918269f138dbda0057a-15",
+      "timestamp": "1774047737",
+      "tick": "-358554",
+      "amount0": "-0.376590720895882522",
+      "amount1": "0.000102",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x384713ec82f7e9e5cab0cd91d6f053ae3ca0231061a5d58d48a4ddb097aa3a6c-25",
+      "timestamp": "1774047769",
+      "tick": "-358479",
+      "amount0": "-1.120421283117526806",
+      "amount1": "0.000303",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x70c333befe488d0fa938101383e2d0a75b4000fd28e68e1addd125f89531de3e-6",
+      "timestamp": "1774234019",
+      "tick": "-358542",
+      "amount0": "0.942088065122508848",
+      "amount1": "-0.000253",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6cd60f6ac667a4cb419f309f19833794c486c741ae88bb288b720d138be84810-3",
+      "timestamp": "1774234435",
+      "tick": "-358635",
+      "amount0": "1.395830838280024535",
+      "amount1": "-0.000372",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb8454393f9f06554e1a0ee9e5dd0991eb087798353a60d3a2cec7a68c95e0914-3",
+      "timestamp": "1774238525",
+      "tick": "-358704",
+      "amount0": "1.043293490027584715",
+      "amount1": "-0.000276",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa8b65cf48bee927373bb007b2ed6d0d3ef76c2ee534ee4383ea5b5803b5c5784-6",
+      "timestamp": "1774239175",
+      "tick": "-358760",
+      "amount0": "0.848045708097402346",
+      "amount1": "-0.000223",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8cf22159d7867ebfd5adea6e302eef4194640f553456f695471eac6936c0aefb-9",
+      "timestamp": "1774241831",
+      "tick": "-358784",
+      "amount0": "0.366643680240288454",
+      "amount1": "-0.000096",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc9a00a82681af99b30b3bfacaeaa5de5bac911125a9d172cd4d68ab5e9b216ee-3",
+      "timestamp": "1774242559",
+      "tick": "-358828",
+      "amount0": "0.670391985371460644",
+      "amount1": "-0.000175",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe180ab1d5ef6ca38f2fd8d5f9b31a3cd34093a2952496762ee0e48bd38069df2-14",
+      "timestamp": "1774266163",
+      "tick": "-358657",
+      "amount0": "-2.580488084661902601",
+      "amount1": "0.000683",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x77bdd0e88f481f52c3057bc0408753b6824606f77e9e9b843e468928c81adf40-3",
+      "timestamp": "1774322745",
+      "tick": "-358710",
+      "amount0": "0.796023959807898761",
+      "amount1": "-0.00021",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd59ed191cdd9014e7ff4cf876ef7df5e05e02487b162a7531b2299318766d256-9",
+      "timestamp": "1774363241",
+      "tick": "-358630",
+      "amount0": "-1.205547727669072193",
+      "amount1": "0.000321",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x920693952ebbb1f01f0555d67e0845a67f00caeb01c601aba6f1c27265078780-3",
+      "timestamp": "1774368315",
+      "tick": "-358544",
+      "amount0": "-1.281547393850406522",
+      "amount1": "0.000345",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xec489f014974d86080621fc14c05cefc71a971c3c23de2f6a59d2724c947d362-15",
+      "timestamp": "1774374153",
+      "tick": "-358399",
+      "amount0": "-2.168032622038627542",
+      "amount1": "0.000589",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1ef7a4ccd7eb038e49b0dc132105ee2f31c036da30eba39654001fae07c1ec6a-3",
+      "timestamp": "1774374163",
+      "tick": "-358364",
+      "amount0": "-0.519754722047546857",
+      "amount1": "0.000143",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9f270d1953c9dde91c585b9b00f5cbb11264dba6d36cb894339533bf7b0903bb-11",
+      "timestamp": "1774378243",
+      "tick": "-358305",
+      "amount0": "-0.874337188846317623",
+      "amount1": "0.000241",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x481128d841784d644585e84c7539a37872dc2dac4ec4b790c2df09af6c73530e-3",
+      "timestamp": "1774380123",
+      "tick": "-358245",
+      "amount0": "-0.887251753632626008",
+      "amount1": "0.000246",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xed01cc1f0be505f49c1eae866408bb3d590b492433f54abcabd6b00ba1024c84-13",
+      "timestamp": "1774492817",
+      "tick": "-358294",
+      "amount0": "0.727165271371494746",
+      "amount1": "-0.0002",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfd14eb7be6306311e3928143202555ea4e7293ed8a1fa9d253216ffd37f7fb6f-21",
+      "timestamp": "1774494403",
+      "tick": "-358350",
+      "amount0": "0.824886814866950659",
+      "amount1": "-0.000226",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7234f352bcaf746eaeee71e82cb400828fc23ebe9b03965761eff11727ddb8a5-6",
+      "timestamp": "1774608607",
+      "tick": "-358450",
+      "amount0": "1.498347375830780729",
+      "amount1": "-0.000407",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfa30d8c24d1aab6b7695858aeaacdb13c696fe74bf3fee01d1b45ef8a776d5bf-6",
+      "timestamp": "1774699613",
+      "tick": "-358534",
+      "amount0": "1.259726675925674307",
+      "amount1": "-0.000339",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x750c7379b99ebbbd4f9a27d621dd7149d6548b67ad4bc23c0e20c2bc40709a43-4",
+      "timestamp": "1775043901",
+      "tick": "-340367",
+      "amount0": "-178.534160623078590925",
+      "amount1": "0.119499",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x93a67a8191f11c72cad534f5e3a4b958a0f89e315379e0101525bd12e6f7b580-6",
+      "timestamp": "1775043905",
+      "tick": "-358816",
+      "amount0": "183.321631770560946131",
+      "amount1": "-0.120263",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9ffde4d22a80568350c30faaef5504101433da8fae0342925d1885fdff9d8e8b-3",
+      "timestamp": "1775043911",
+      "tick": "-358477",
+      "amount0": "-5.096392541885861331",
+      "amount1": "0.001361",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x254f37874ba785be3a41a4041257d01f59820afadbbc54d000d9c50e34a77386-3",
+      "timestamp": "1775292349",
+      "tick": "-358408",
+      "amount0": "-1.016418638292115823",
+      "amount1": "0.000277",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf5aef57ee0eb76e08777f5d16172eb81638b126de0ff6664cb310c58482f4856-3",
+      "timestamp": "1775294883",
+      "tick": "-358380",
+      "amount0": "-0.421466310287861239",
+      "amount1": "0.000116",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9cc96e1b07f2d4a7cec5aebe7bdfdaa1da344d333b3af7f980b2c94f14adad76-19",
+      "timestamp": "1775324161",
+      "tick": "-358271",
+      "amount0": "-1.616073471164250997",
+      "amount1": "0.000446",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x605c34227547bbb70fc29e2ad1b669dacb2cf4dd8f9d830609bc3b5599916511-3",
+      "timestamp": "1775366117",
+      "tick": "-358195",
+      "amount0": "-1.125132772582425172",
+      "amount1": "0.000313",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x080d307f135c7d0ab8e91ada193cb5355d4b39e55eeaa69f38c0f5f532b53c29-3",
+      "timestamp": "1775383127",
+      "tick": "-358129",
+      "amount0": "-0.959635785820192346",
+      "amount1": "0.000269",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0f1e1be0f3e3e5d78850bff1880b71cbc0d21b7e25411b261bce13033b26d7c0-6",
+      "timestamp": "1775442059",
+      "tick": "-358188",
+      "amount0": "0.865877742679560904",
+      "amount1": "-0.000241",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x4e9dfdd69fbdad57489c32c3be762cd0de6efdc89aac0cc8fc0ce32cfbc38d60-13",
+      "timestamp": "1775452221",
+      "tick": "-358235",
+      "amount0": "0.694069741016756059",
+      "amount1": "-0.000192",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3332f12c75ff794d01e4640334535d2480b1d3a19f9fcbf0444d2b0359e696c9-3",
+      "timestamp": "1775461899",
+      "tick": "-358284",
+      "amount0": "0.722084996239077838",
+      "amount1": "-0.000199",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xecb4e5e76d768d63165d2055a8fed7fd6a2d41cfb0bd3c5e3fe970d6221472d7-18",
+      "timestamp": "1775479351",
+      "tick": "-358355",
+      "amount0": "1.062592982136542384",
+      "amount1": "-0.000291",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xab312da16d626ff83210af2d95ac12ba38729e0bd56abf13f9abd52cb6a9f94c-3",
+      "timestamp": "1775483683",
+      "tick": "-358431",
+      "amount0": "1.124982154341681042",
+      "amount1": "-0.000306",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x17029cab657072630d1ff813a298eca8a4a7439a6a06c6551ddb7bc977b55861-19",
+      "timestamp": "1775484795",
+      "tick": "-358509",
+      "amount0": "1.166881746772794918",
+      "amount1": "-0.000315",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x77db4a8547f8177b7179a83d29a558e547853bb4aa9c1f57164e047aac724fb8-3",
+      "timestamp": "1775486245",
+      "tick": "-358582",
+      "amount0": "1.090658305237673851",
+      "amount1": "-0.000292",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3b3d97b9e795691411de9e1efe5c93c38d952fe689f632ac74c0fd0666488d15-13",
+      "timestamp": "1775490577",
+      "tick": "-358648",
+      "amount0": "1.003632973433940781",
+      "amount1": "-0.000267",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x234eaa79c008c07381df4985bf223f3e85e0219bfb7a526b658ec7cd2cc6e5b4-9",
+      "timestamp": "1775520901",
+      "tick": "-358678",
+      "amount0": "0.443835883529186129",
+      "amount1": "-0.000117",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb3ebf7e32dff14efb887f9a4b483c733aa3afa1eaf7de3175236a55dec558bdb-9",
+      "timestamp": "1775607519",
+      "tick": "-358588",
+      "amount0": "-1.339994589152009465",
+      "amount1": "0.000359",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x32bcf58fb899a78dfd5612407e652c40929612a8a9cf9caf66c2b3d9ca9ba5a9-9",
+      "timestamp": "1775610633",
+      "tick": "-358531",
+      "amount0": "-0.860722415438325807",
+      "amount1": "0.000232",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8929bf6da16065652a376e2a28c6ddc41b2b52d9daeb5b044145d75599f2aa1f-3",
+      "timestamp": "1775662043",
+      "tick": "-358623",
+      "amount0": "1.389230340297694779",
+      "amount1": "-0.000371",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7b5c58a06dd269311d87ccee7738b8fb1de468a7c29727508dedada4f1cd590d-19",
+      "timestamp": "1775664613",
+      "tick": "-358705",
+      "amount0": "1.227634899021901703",
+      "amount1": "-0.000325",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x68efc4375d20a12d08d7ab75dadb5fa79dd084e30ab4117d5edfa45a7041c672-3",
+      "timestamp": "1776021959",
+      "tick": "-358772",
+      "amount0": "1.017362602808674481",
+      "amount1": "-0.000267",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xeb8e5f629e0c7feefab57d94c10ba6124b2a7d8f5b86af63446fb72317c0a487-6",
+      "timestamp": "1776046901",
+      "tick": "-358827",
+      "amount0": "0.838390306790292252",
+      "amount1": "-0.000219",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x227ed40f493258f80ac13add3b975d5e91c0bd1f39091e9617b5b3c22eb5f2cb-6",
+      "timestamp": "1776048071",
+      "tick": "-358887",
+      "amount0": "0.920993097538324496",
+      "amount1": "-0.000239",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf546928ab20011448427c8ef8315fc485350c6ae063d8777ff227f90abf8b09e-3",
+      "timestamp": "1776051501",
+      "tick": "-358934",
+      "amount0": "0.70850118329398047",
+      "amount1": "-0.000183",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xced0da075038ba7913d47272553da24e3761ec17082f47197fe3eafc1c997c93-9",
+      "timestamp": "1776054787",
+      "tick": "-358958",
+      "amount0": "0.373249749815941428",
+      "amount1": "-0.000096",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3bcb703ff7a7518188fd9b5810761df6a121384335468e2578bc529a7eb3b723-15",
+      "timestamp": "1776083723",
+      "tick": "-359034",
+      "amount0": "1.157510319618223738",
+      "amount1": "-0.000296",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0467470982af97a3a46482d975ffeda0b175a582f9a0044667b534d7e2352f0f-50",
+      "timestamp": "1776083873",
+      "tick": "-359105",
+      "amount0": "1.101601276021044636",
+      "amount1": "-0.00028",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x141914e14ab66aa8188e842cbfe9d6f1a0ed3ecdfb348e3b4a50478ee1b55418-3",
+      "timestamp": "1776084361",
+      "tick": "-359180",
+      "amount0": "1.164736293278347947",
+      "amount1": "-0.000294",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa0c4f1bc427e9e9430c6cd89916d72aff50dbe697738d2a4d6a036294762458d-3",
+      "timestamp": "1776088271",
+      "tick": "-359244",
+      "amount0": "0.989700975695872213",
+      "amount1": "-0.000248",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x822870aa15d05bfc5a66bcea0c0c7afa1b0c521b3fd8ba7f921c69b15a2938c7-15",
+      "timestamp": "1776189083",
+      "tick": "-359171",
+      "amount0": "-1.136948218505351359",
+      "amount1": "0.000287",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbf694b968debaf77a5cb676845c34550fe7ec96e4654fce114d8eee1b2c3ad45-3",
+      "timestamp": "1776190107",
+      "tick": "-359101",
+      "amount0": "-1.077515251893695482",
+      "amount1": "0.000274",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0b752e3a5a28bdc2599ba3ebc4b4af3e3abcc54abee8162e3532c5c248b1f044-3",
+      "timestamp": "1776193671",
+      "tick": "-359028",
+      "amount0": "-1.109076016074895269",
+      "amount1": "0.000284",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x71208623db356a7e7008c086d08289417928340c7157cdf1608944a2b89dd259-13",
+      "timestamp": "1776198213",
+      "tick": "-358962",
+      "amount0": "-1.015795664163780166",
+      "amount1": "0.000262",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9fd849322cb8e687e3ab6e0a736b02909b7706878f1f7779806c8be0b1cca418-3",
+      "timestamp": "1776201977",
+      "tick": "-358892",
+      "amount0": "-1.074582794066443825",
+      "amount1": "0.000279",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x66e4fbb44516b0480f27c1f65b2d0c4f9a86166da3ccd77a5b621d425695fac9-3",
+      "timestamp": "1776211143",
+      "tick": "-358820",
+      "amount0": "-1.086175847531312326",
+      "amount1": "0.000284",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xdc265261c32c23e3f5faecf14861fcc9cbc90063f201185aed876d07235a7afc-3",
+      "timestamp": "1776241261",
+      "tick": "-358867",
+      "amount0": "0.719381727326876232",
+      "amount1": "-0.000187",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8f6d30fc914a23c5067401b88174d36e7ec7b1503febc9e967c1dd93d3c23eb6-3",
+      "timestamp": "1776258729",
+      "tick": "-358941",
+      "amount0": "1.127915826921780831",
+      "amount1": "-0.000291",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfe206ebdfb6e8d93a7c5c31b40b1edb3ba476bbec0f26d9c698b0aedc8f2c69f-3",
+      "timestamp": "1776300861",
+      "tick": "-358844",
+      "amount0": "-1.483076647123622849",
+      "amount1": "0.000387",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x71a7d5b226cad68490d802864d38f0fd9301410e1218510ee66cfa7064122904-19",
+      "timestamp": "1776302669",
+      "tick": "-358786",
+      "amount0": "-0.875327333763511539",
+      "amount1": "0.00023",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9d195f3afb6525bed8580fe60444652a3af321382b898930abc347e34f7a7cc0-3",
+      "timestamp": "1776317271",
+      "tick": "-358765",
+      "amount0": "-0.312210865182743768",
+      "amount1": "0.000083",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3ffa64fb7a2665eec4c1f4c1e8765f46c089dc1815eed353ef9d46eb04effd54-9",
+      "timestamp": "1776337489",
+      "tick": "-358705",
+      "amount0": "-0.917662154780870128",
+      "amount1": "0.000243",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x33462a09eca72f87e9dae06af57962aba624a0813658869a2d8582ec33ff7e3e-3",
+      "timestamp": "1776385483",
+      "tick": "-358647",
+      "amount0": "-0.867014978234985308",
+      "amount1": "0.000231",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd4af50d00a3c2786e215f048b5ede9dd6d26419c6daf853c37e3409f447db600-15",
+      "timestamp": "1776387871",
+      "tick": "-358584",
+      "amount0": "-0.947979306947912464",
+      "amount1": "0.000254",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd9e4fc54e19caef7560378e4b849f592109f2964f38a95acefbc95ca10f03cb7-15",
+      "timestamp": "1776391485",
+      "tick": "-358524",
+      "amount0": "-0.904902064576381607",
+      "amount1": "0.000244",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc7e8379c8e91b5fd10bc78b9f2332a39f414176b77aab47de80433a6fefd0d44-9",
+      "timestamp": "1776421443",
+      "tick": "-358448",
+      "amount0": "-1.124398373529888312",
+      "amount1": "0.000305",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf283f7715606faef3ea402999649b82de597c922a924ed6bfe5db2425c681506-3",
+      "timestamp": "1776421463",
+      "tick": "-358419",
+      "amount0": "-0.437843050060284887",
+      "amount1": "0.00012",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfde10d0ea969840452ae8113b5e9f779c7ee7020293d81d24edfaa3720876952-11",
+      "timestamp": "1776422631",
+      "tick": "-358327",
+      "amount0": "-1.356815786281781597",
+      "amount1": "0.000373",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x4c6b67d115a20c74c8b889b8c8cec39e612cdeb802a217fc292cb198871c537d-13",
+      "timestamp": "1776426053",
+      "tick": "-358254",
+      "amount0": "-1.084522965525745905",
+      "amount1": "0.0003",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x206fa5dfac8d24259b4f9431a674570b0a23cc496f755b98fce7fe0a6fde5bd8-6",
+      "timestamp": "1776535043",
+      "tick": "-358333",
+      "amount0": "1.175874356712119411",
+      "amount1": "-0.000323",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xca339135c5bb0d71aaf25a2da69a184f9cb64a0fd7e60da66676359a80fe43ab-9",
+      "timestamp": "1776729371",
+      "tick": "-358196",
+      "amount0": "-2.022343769365739135",
+      "amount1": "0.000561",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x802ab2a73cd19eafce2c37043fbbaffbb86f882ac8ea8870e0c75e91e538499e-7",
+      "timestamp": "1776930301",
+      "tick": "-358101",
+      "amount0": "-1.391099629393138568",
+      "amount1": "0.000391",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x579911d21229b2081c116f655d183c94b660eba8533ffb5b9ae710c19b51325f-10",
+      "timestamp": "1777925337",
+      "tick": "-358214",
+      "amount0": "1.655649872141406195",
+      "amount1": "-0.000461",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf6790685c7a7df479c5e3029b07e2d5ba9eaba1cff0e76781a82f815d4229b7f-6",
+      "timestamp": "1778191213",
+      "tick": "-358338",
+      "amount0": "1.844448162263273467",
+      "amount1": "-0.000507",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3fb35c6a62347845d4df4c79daafb212088bf84d3ff156cfafadc7b314a6bee9-3",
+      "timestamp": "1778313383",
+      "tick": "-358225",
+      "amount0": "-1.670655863608955239",
+      "amount1": "0.000463",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8fbce0c3993fee7f5e09d72eabc9ae8694d605096a7a709c9f19de424cdb8d1f-3",
+      "timestamp": "1778329955",
+      "tick": "-358290",
+      "amount0": "0.953888404662048524",
+      "amount1": "-0.000263",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe7e9ff135d5f513aa9eea70b9b8d73475f573779a5b65106a0fc07f1aee24571-12",
+      "timestamp": "1778331219",
+      "tick": "-358366",
+      "amount0": "1.130014957090927134",
+      "amount1": "-0.000309",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc9e28493cc56ee2551836d0290a69c5f84f1e9e5afbeb56ef89d7713e8bcfea4-3",
+      "timestamp": "1778338505",
+      "tick": "-358195",
+      "amount0": "-2.518354722688966974",
+      "amount1": "0.000698",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc2e07821a7200c809226b612aa6968fe9f73d5097383a7c17f781085186e0666-3",
+      "timestamp": "1778361057",
+      "tick": "-358285",
+      "amount0": "1.326051124075257146",
+      "amount1": "-0.000366",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xcd5807c884a2d1abf5ff6757a22f0c3495ba31bc051418fc899df5dcbd11e3c4-3",
+      "timestamp": "1778383117",
+      "tick": "-358219",
+      "amount0": "-0.968353553832796807",
+      "amount1": "0.000269",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2545f669439288967cd96de2c6f3f8b2a6369bf7176e327495be433990541e70-3",
+      "timestamp": "1778748757",
+      "tick": "-358309",
+      "amount0": "1.325842362242073",
+      "amount1": "-0.000365",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x88988563a8cabf752e1ea76a6aba04d8967e4c098ea3269a52d74aa23c616c8c-3",
+      "timestamp": "1778752577",
+      "tick": "-358382",
+      "amount0": "1.083183984492164711",
+      "amount1": "-0.000296",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x4957d4a542987cd09b76f83f69cef11d61cc57e4779f73e1031e568cd354c64e-3",
+      "timestamp": "1778925329",
+      "tick": "-358451",
+      "amount0": "1.027505968365707615",
+      "amount1": "-0.000278",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x674863ef6ad34b5f5b05484767a137e13575fe6782e40657d5c3e34ca3036bae-6",
+      "timestamp": "1778926541",
+      "tick": "-358532",
+      "amount0": "1.214409957161082518",
+      "amount1": "-0.000327",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2e71ac47e0713fdf5986e51694921b64a2711f805ec5d6058d412e2d17ce2db9-3",
+      "timestamp": "1778938641",
+      "tick": "-358651",
+      "amount0": "1.797906384982499755",
+      "amount1": "-0.000479",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb37fddf50916f8b5fde8ac8c90ce629e892b587df1322dcc4b732103504c7635-3",
+      "timestamp": "1778976473",
+      "tick": "-358536",
+      "amount0": "-1.734764240959362027",
+      "amount1": "0.000466",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x171f1164871a139c0cd6c5ef8bd9f3d2fc4a92cecb10d2fe3809228253147436-9",
+      "timestamp": "1778977303",
+      "tick": "-358458",
+      "amount0": "-1.166341333471895459",
+      "amount1": "0.000316",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2a2b444fee7b28a8c80044cc754e5cc46ecbea27ec25bdda606576c3a032e3ef-3",
+      "timestamp": "1778979245",
+      "tick": "-358538",
+      "amount0": "1.199725707285717912",
+      "amount1": "-0.000323",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x131874f8c6e38fcf55699254dcbc96c7b7fce41f11fb2103980b35020797c00f-3",
+      "timestamp": "1779002481",
+      "tick": "-358598",
+      "amount0": "0.89857851022593181",
+      "amount1": "-0.00024",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xcedf9309451b98e2c5c92927e079a78bf642e4683f2307cb312e862763890845-9",
+      "timestamp": "1779002901",
+      "tick": "-358512",
+      "amount0": "-1.277427805795275891",
+      "amount1": "0.000345",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9ddfbd9c3e947c7c38bf398bb92ef2d8efd5619a90dc0d2ee6e8d7ae5f4818ad-3",
+      "timestamp": "1779005257",
+      "tick": "-358454",
+      "amount0": "-0.865259119710640326",
+      "amount1": "0.000235",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbefd27d10aed9fd9d0d77223b630867e98b1d43a095aca289b868223fe8df3ac-3",
+      "timestamp": "1779065237",
+      "tick": "-358518",
+      "amount0": "0.954038793832912647",
+      "amount1": "-0.000257",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf29a5619690e960d016c2709ac6c55486e7eb95c79c7df7d000f7d8f64cdf6d4-12",
+      "timestamp": "1779138155",
+      "tick": "-358616",
+      "amount0": "1.474574065138605618",
+      "amount1": "-0.000394",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa1c58b1be80c950968d30a5bf56dd5bc64d6be9b9be5961c1c8710997befb591-6",
+      "timestamp": "1779185963",
+      "tick": "-358713",
+      "amount0": "1.46269732189049142",
+      "amount1": "-0.000387",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xef0d2b52c5d1cf2bd5c80e35fcc9753cb15f7bd4be8cfb72a09c91c564388b96-9",
+      "timestamp": "1779239253",
+      "tick": "-358736",
+      "amount0": "0.346353406068962534",
+      "amount1": "-0.000091",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x90f4cc291d635df16538c7bed39e798919d455148d2c68a1377b83bf43fb07d8-6",
+      "timestamp": "1779383757",
+      "tick": "-358811",
+      "amount0": "1.148018123225707231",
+      "amount1": "-0.0003",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x613f3726b792a80b166cda9cb8a47a7ab31f01e4a3b6eb0a6e68ee3a2cb9d17a-6",
+      "timestamp": "1779386249",
+      "tick": "-358923",
+      "amount0": "1.705343941014156368",
+      "amount1": "-0.000442",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x02e10f28989b7db52868474f688c9706fddc0f4ead09c4683d2d794834875440-6",
+      "timestamp": "1779394439",
+      "tick": "-358988",
+      "amount0": "0.984218370505181268",
+      "amount1": "-0.000253",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7afcead6a84a079d92ba012dd6ac356509c3f7a7fc5d729a72f6a3499223ab89-23",
+      "timestamp": "1779440901",
+      "tick": "-359011",
+      "amount0": "0.360255677424406679",
+      "amount1": "-0.000092",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc7dadd675af56f9309e3e407669e4d6e55542dd60b884a69525c0617315f1b6a-6",
+      "timestamp": "1779443705",
+      "tick": "-359056",
+      "amount0": "0.686197493315127035",
+      "amount1": "-0.000175",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x78335e99cc538a74f30a1241f8bca9ad4626a39c644d9a89a7f451891eeb093d-3",
+      "timestamp": "1779502187",
+      "tick": "-359128",
+      "amount0": "1.11591493581092254",
+      "amount1": "-0.000283",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbb367cdc431f74184c9ebd0a7c5a3897c0aeef62cf76c8950626e5be991ce1df-10",
+      "timestamp": "1779636445",
+      "tick": "-359201",
+      "amount0": "1.129853632570801201",
+      "amount1": "-0.000284",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x49defbe10bfb7e054a1703d158606b9e3c1a951b61a7461e6fa9558650c5e93a-3",
+      "timestamp": "1779639209",
+      "tick": "-359264",
+      "amount0": "0.984387265978836379",
+      "amount1": "-0.000246",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xaa66b4d1e6dd400e3d72bbfdb4371c802cb6eef38f16a82928ea91aee972c66b-9",
+      "timestamp": "1779639505",
+      "tick": "-359294",
+      "amount0": "0.470042118365523785",
+      "amount1": "-0.000117",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf7313cfcdfb67c533a3ad227c41157f436fc1f906a11b727957b63ae51040b26-3",
+      "timestamp": "1779641813",
+      "tick": "-359350",
+      "amount0": "0.86366255538939017",
+      "amount1": "-0.000214",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x459e0243cf039a1ce62650061bb842486e56d5d42368c4acbaf0ff0bad1c66fc-3",
+      "timestamp": "1779668267",
+      "tick": "-359401",
+      "amount0": "0.807027748620308732",
+      "amount1": "-0.000199",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xff7ee93e72c6b17b7333c8758609a43d360b58385079bf975f43a23bb5f56cd3-10",
+      "timestamp": "1779779335",
+      "tick": "-359471",
+      "amount0": "1.086392903644081216",
+      "amount1": "-0.000266",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6f77b333ac661ac0d087666e2e2014a209f1eeedb3a3a5f9230c7ae211cb7822-16",
+      "timestamp": "1779783877",
+      "tick": "-359526",
+      "amount0": "0.878583899263165572",
+      "amount1": "-0.000214",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd95705f90ccc679b79bd6bb8e7036317e1e0f3e6d087a00e20fe49118ba460a8-3",
+      "timestamp": "1779783929",
+      "tick": "-359587",
+      "amount0": "0.950224675498937098",
+      "amount1": "-0.00023",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x91f4459d099fde3603d78d21871668c58803f694b06b638ea0274de79fe2780c-3",
+      "timestamp": "1779866705",
+      "tick": "-359649",
+      "amount0": "0.980634634875911216",
+      "amount1": "-0.000236",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8d72f1b84910b3eebb0642dac056db011c7fb723f992360f4f0e009ab758a42d-6",
+      "timestamp": "1779887425",
+      "tick": "-359755",
+      "amount0": "1.686998766999253604",
+      "amount1": "-0.000402",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6f499ab4d3280a50db13853fc515fb43372a1dbb63671e7dd57f425b3bd03fdc-9",
+      "timestamp": "1779916693",
+      "tick": "-359788",
+      "amount0": "0.536223918569093878",
+      "amount1": "-0.000127",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x87c3c138582a2f6ea4c9a04883f4eb3a5678bdd8c80714bf5bb5e706e711c895-3",
+      "timestamp": "1779923027",
+      "tick": "-359851",
+      "amount0": "0.99661010366261448",
+      "amount1": "-0.000235",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc26083b4010a8bcd20f5bc862b26f26ddd8222c36444c40aa0ee9d1e9fc8202a-3",
+      "timestamp": "1779942871",
+      "tick": "-359961",
+      "amount0": "1.770344798194957867",
+      "amount1": "-0.000414",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x285dcccc0b3234c4b98ef7e1148b414494da1a42ed84305329ef78d686c87146-6",
+      "timestamp": "1779948237",
+      "tick": "-360041",
+      "amount0": "1.299372160429679648",
+      "amount1": "-0.000301",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3ee19d6f5b45d0656284eca15f296cd4b841b930d092ce5826a1f59eb75fc435-6",
+      "timestamp": "1779986225",
+      "tick": "-360139",
+      "amount0": "1.590743116686766958",
+      "amount1": "-0.000365",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x51cd141a1a937edf7d24b5f609e0aeec1b3600b322e2172cf11f2c4e3905184a-9",
+      "timestamp": "1780014283",
+      "tick": "-360172",
+      "amount0": "0.532059902456914685",
+      "amount1": "-0.000121",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x91dbe3545a2fcb877d97cb4eff838769c013982839ff26be74b1bb77017a7b81-6",
+      "timestamp": "1780020589",
+      "tick": "-360255",
+      "amount0": "1.358896874457078328",
+      "amount1": "-0.000308",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2e12fa38e2e436aeee20b06af871d146d05d771eb9b11e20a6826664b2a6896e-6",
+      "timestamp": "1780041983",
+      "tick": "-360321",
+      "amount0": "1.071131143340851363",
+      "amount1": "-0.000241",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8dd720644fc682c2854685bba31e41a6ec4ae059b312691aee18c6e3da9ea8ac-6",
+      "timestamp": "1780124463",
+      "tick": "-360458",
+      "amount0": "2.255296994837496338",
+      "amount1": "-0.000502",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3f63ecbea89b8ea4b31b960697161504a68590826a9a9428d9431eb27dc5588a-9",
+      "timestamp": "1780124571",
+      "tick": "-360549",
+      "amount0": "1.510058957253822787",
+      "amount1": "-0.000332",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x78e8b4a62ed3ea4b7fbe6f7c959bf7313cfc9d3004572b31b3bacdb2f5a0cdac-16",
+      "timestamp": "1780124705",
+      "tick": "-360582",
+      "amount0": "0.550306334656125083",
+      "amount1": "-0.00012",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3d9392fb35af4c931fe49b3a44e565c6e8478f82a1e05a7f0d45a4e83a130146-26",
+      "timestamp": "1780124759",
+      "tick": "-360720",
+      "amount0": "2.306385919860388225",
+      "amount1": "-0.0005",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf348fae9638bca80768c4385f42390650c5ccaf2e79ccf83b7b4591db180b17f-6",
+      "timestamp": "1780125241",
+      "tick": "-360786",
+      "amount0": "1.103809970258535932",
+      "amount1": "-0.000237",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xba827e3da62366d8e8c47a39444893775e94458cd20a15839661b038581dae45-3",
+      "timestamp": "1780126765",
+      "tick": "-360873",
+      "amount0": "1.458921498040619744",
+      "amount1": "-0.000311",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7524031f8193b899c5d2d3b537b07146de59ed582440a4593f06751bddab6779-16",
+      "timestamp": "1780127703",
+      "tick": "-360918",
+      "amount0": "0.756544611124883368",
+      "amount1": "-0.00016",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5abf25dea6b352b0396c90ce446e185ca324f79d887f5642674faa70436bbfef-15",
+      "timestamp": "1780127707",
+      "tick": "-361003",
+      "amount0": "1.437117331608747845",
+      "amount1": "-0.000302",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3a68303b8800699e9d5d5e3308ef7f05ac45eb5beff27d7c7f1de182d9ba6ea5-16",
+      "timestamp": "1780128049",
+      "tick": "-361034",
+      "amount0": "0.536060576090875766",
+      "amount1": "-0.000112",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x4982847813cad03323af1d1776f786aac47e3fbe2719950d865b9e4d3109e824-6",
+      "timestamp": "1780236705",
+      "tick": "-361117",
+      "amount0": "1.408583066395244489",
+      "amount1": "-0.000293",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xea33afeabcfdf4ad01f8fbe41f65a6428e55355d62b6d783c6429453ecfc0591-10",
+      "timestamp": "1780239863",
+      "tick": "-360885",
+      "amount0": "-3.923895189865184182",
+      "amount1": "0.000828",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xedc371d2ef38a3a814c891701e735fc6584c145cb1e10fb58fd5e8cbe5a58ef1-3",
+      "timestamp": "1780239881",
+      "tick": "-360724",
+      "amount0": "-2.691016107789931372",
+      "amount1": "0.000579",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x00896274acf0b8ffe00f54d23a3df1ee49a0086811b6d94a174d18b8f0e41c0b-3",
+      "timestamp": "1780240465",
+      "tick": "-360802",
+      "amount0": "1.30175690960417032",
+      "amount1": "-0.000279",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbd0df5fa32bf31eeb79e86ed4ba2c8ac8801b827862207957ac81f9bd2a202fd-10",
+      "timestamp": "1780366555",
+      "tick": "-360894",
+      "amount0": "1.556136213396077059",
+      "amount1": "-0.000331",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xdf1454f0465ba58d57e5754c67e717f2dd9747b27d9c70b7f17874a8447e5a96-3",
+      "timestamp": "1780374959",
+      "tick": "-360965",
+      "amount0": "1.195176590063762244",
+      "amount1": "-0.000252",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x4a5f2f0e1ee18e7bc910c7fbbe2b2c89b229f270b2b38f31e697630ef8b60412-6",
+      "timestamp": "1780393195",
+      "tick": "-361056",
+      "amount0": "1.540522656130515768",
+      "amount1": "-0.000322",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd75617817115c2dc67ca58f13f9b8c0a941b25187135df5e6c9b3cadc0261af3-3",
+      "timestamp": "1780418031",
+      "tick": "-361237",
+      "amount0": "3.099448787190185596",
+      "amount1": "-0.00064",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x099e40701bb74adcd864cba2328463daf5c7a5e0c8fb3eeca3b6bc60d834b0f6-3",
+      "timestamp": "1780645779",
+      "tick": "-361583",
+      "amount0": "5.993640385516115382",
+      "amount1": "-0.001206",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf4625a754a0e2d9a0b295293cecc25eca469b53d2b27efba1ebb95b65a4f5cdc-3",
+      "timestamp": "1780823209",
+      "tick": "-361946",
+      "amount0": "6.407966417997133948",
+      "amount1": "-0.001244",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1cf2c3afc7079ee909fb50891046de07ce256bc49f5d0e34fbaaee4df368cc43-21",
+      "timestamp": "1780856559",
+      "tick": "-361996",
+      "amount0": "0.873354490239607687",
+      "amount1": "-0.000166",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5a462376017269f2c81dc54186d56d7f4271361039cfda8fe804ab1326a56a09-3",
+      "timestamp": "1780856693",
+      "tick": "-361629",
+      "amount0": "-6.463153655051732235",
+      "amount1": "0.001257",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x3200be76ec29d275e24bfec23c8469b7c5b8471fa01f1b3ad4039d50308f1567-6",
+      "timestamp": "1780889103",
+      "tick": "-361789",
+      "amount0": "2.815256057575059619",
+      "amount1": "-0.000549",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x82157f1295d2a0eaa97bb20c78bf2c36a149b69691b61b14b059e0ee280a9915-6",
+      "timestamp": "1781030807",
+      "tick": "-361868",
+      "amount0": "1.408784937205722778",
+      "amount1": "-0.000271",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe8acaf8736bf35bc4f6266311feed5d067c5ea5d16188025725ce2a409102f0d-9",
+      "timestamp": "1781256621",
+      "tick": "-361591",
+      "amount0": "-4.865211635667203057",
+      "amount1": "0.000954",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x207f8290cc3219561991059eaf2fa6271564233971f2527aa8e14945f566dab0-13",
+      "timestamp": "1781563371",
+      "tick": "-361681",
+      "amount0": "1.577880092293513656",
+      "amount1": "-0.00031",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9423619b615f3d70d7bf2994ebbe99cfb363efa14fb8e4e3ee6bf5e903c9be9f-22",
+      "timestamp": "1781659785",
+      "tick": "-361796",
+      "amount0": "2.025786046584764438",
+      "amount1": "-0.000394",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x40c7f9828a27e6f493ea7731d8b60fe3684b8647e5b4186438f875cee63a4512-19",
+      "timestamp": "1782145825",
+      "tick": "-361688",
+      "amount0": "-1.895250686729330057",
+      "amount1": "0.000372",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xcddac98ac6f32526e4f0aaaa1e97a95d7e793718d7bc89c61b4d93db220c3a0f-13",
+      "timestamp": "1782276781",
+      "tick": "-361745",
+      "amount0": "0.989083826608564408",
+      "amount1": "-0.000193",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfcebf1e1f8ea924f5973287649f0ff9b9760440315c8ba559702c0daa0cae34e-6",
+      "timestamp": "1782296139",
+      "tick": "-361823",
+      "amount0": "1.38337538255152878",
+      "amount1": "-0.000268",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x95543bcb1853df7145586c19c96f3ddf91db7b982d519c9f9b9d097c462f63bf-18",
+      "timestamp": "1782301843",
+      "tick": "-361878",
+      "amount0": "0.976435267362849654",
+      "amount1": "-0.000188",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6d9eff75552806456e3181cb8c97f99dbb40db9bf361fadf3ddfdd52d3ed043f-6",
+      "timestamp": "1782303353",
+      "tick": "-361945",
+      "amount0": "1.18673122097843911",
+      "amount1": "-0.000227",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x99117c29d0d694d121e41bbfb741a856957700ea30695bfb62e836a1f20e71b5-9",
+      "timestamp": "1782306883",
+      "tick": "-361990",
+      "amount0": "0.795654582477876187",
+      "amount1": "-0.000151",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc2870605bedecfaf783064bbefc8641c04095de7b61195f869958350fa924f36-6",
+      "timestamp": "1782306887",
+      "tick": "-362158",
+      "amount0": "3.020645325522842765",
+      "amount1": "-0.000568",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x79193415f82580e17251cc662fc973df719c6ffe9041b5d0a57f31e1d284681b-6",
+      "timestamp": "1782313957",
+      "tick": "-362261",
+      "amount0": "1.846229404262079398",
+      "amount1": "-0.000342",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x61903e0fb5a93952db25f72780fbea24d77dc72bb2f49035791ef507701a735e-16",
+      "timestamp": "1782319633",
+      "tick": "-362350",
+      "amount0": "1.610382154404079997",
+      "amount1": "-0.000296",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa2b193d9683ebde07b5f63c143a5a6bd8e5fb90951df473f406371d647de737f-3",
+      "timestamp": "1782382641",
+      "tick": "-362421",
+      "amount0": "1.305174952482299019",
+      "amount1": "-0.000238",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0510468b19f27e4bd641a08e52ce6bd084783e25f4ba0fb72f5899edfd99b060-21",
+      "timestamp": "1782400489",
+      "tick": "-362502",
+      "amount0": "1.474117069340952156",
+      "amount1": "-0.000267",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2161349590d84fb45c76ee661de9a6beb531dee9a505704f87133de0fc47343a-13",
+      "timestamp": "1782409869",
+      "tick": "-362628",
+      "amount0": "2.316758521253887594",
+      "amount1": "-0.000415",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7ff3b80827b370fb5b288c9ce19bd60f6b69f6cc98ae6f3235205c456da8c9c5-16",
+      "timestamp": "1782412057",
+      "tick": "-362660",
+      "amount0": "0.581066354139662207",
+      "amount1": "-0.000103",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x08265b5f202456c1e567108ccf4e1f098135e875f4e7581d5011b54d54077875-10",
+      "timestamp": "1782426303",
+      "tick": "-362726",
+      "amount0": "1.222384692333274712",
+      "amount1": "-0.000216",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd48a6fae797ab91dbd25746e29d88c16c0e4521f555b73f9be34acdf8ff70dff-27",
+      "timestamp": "1782437821",
+      "tick": "-362804",
+      "amount0": "1.438225832169560349",
+      "amount1": "-0.000252",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1b6e5e785177dd5e66ec91ef725c252df3c85e7f004c6c71f7592b5452464aa6-26",
+      "timestamp": "1782441459",
+      "tick": "-362867",
+      "amount0": "1.182308971935669627",
+      "amount1": "-0.000206",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb33f8c5a1d66acaec8de0894a1dd4626ea914cc1fd693bbcb37b44cc4471abd2-13",
+      "timestamp": "1782441859",
+      "tick": "-362937",
+      "amount0": "1.293497351828245039",
+      "amount1": "-0.000224",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xfaee1d7937cad05ea54807c46acf312ee4515dae098566fb6ac4b1922d9a01ba-26",
+      "timestamp": "1782441913",
+      "tick": "-362970",
+      "amount0": "0.617990643337671246",
+      "amount1": "-0.000106",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc450326a2aac01db6cb62111fb237f7ff84f5dfec3c348a7204965fd85bebf70-27",
+      "timestamp": "1782441917",
+      "tick": "-363077",
+      "amount0": "2.012949981532632306",
+      "amount1": "-0.000344",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1d7a6e2db54823408016b5657fdc3617e42516cd82b520586cc32acd3717a02f-15",
+      "timestamp": "1782441921",
+      "tick": "-363035",
+      "amount0": "-0.782734159355774865",
+      "amount1": "0.000135",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9d053f045db3ee89ed677c83ff3d53adecc4c689513ecc71316bc5bd4ad91b61-9",
+      "timestamp": "1782447289",
+      "tick": "-363095",
+      "amount0": "1.134459920792658673",
+      "amount1": "-0.000193",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x2bbc4c97c05f234946a1b4fb0e3bddd15634425f9cf044a93c31a0dc15e6b16d-7",
+      "timestamp": "1782616975",
+      "tick": "-363048",
+      "amount0": "-0.89511140504496382",
+      "amount1": "0.000154",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb652d4e8b7fb9aba5c9c06cb15754196b71d08fb0be66fc7e4113c8a08439391-3",
+      "timestamp": "1782687159",
+      "tick": "-362999",
+      "amount0": "-0.908282674851316886",
+      "amount1": "0.000157",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x14e22e5b7f67496f62e50e0316992ceaa29134916051419ded1589af293fc6bf-23",
+      "timestamp": "1782709523",
+      "tick": "-362937",
+      "amount0": "-1.152274152167694121",
+      "amount1": "0.0002",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x832b9c76b652013e6a35580c9291712d440ed086daba6a1a9db87cd03c5e5353-12",
+      "timestamp": "1782719835",
+      "tick": "-362913",
+      "amount0": "-0.449710454110957365",
+      "amount1": "0.000079",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x183088430243dbe848a323d3ac99ccc031f525f66dec9be900fb4f3cda1f8801-8",
+      "timestamp": "1782753125",
+      "tick": "-362840",
+      "amount0": "-1.37122875762460487",
+      "amount1": "0.00024",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x271d2fbfbc9813085a9fbd1dc1bfa5e15866aefed2118484e9a65321af95b801-34",
+      "timestamp": "1782777651",
+      "tick": "-362730",
+      "amount0": "-1.327805500942911276",
+      "amount1": "0.000235",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xac0b2bc5ec20c8c8d1cee60f07453f5ed531c7e621752d83187c829c04ec63a8-24",
+      "timestamp": "1782777651",
+      "tick": "-362802",
+      "amount0": "-0.69607183888203927",
+      "amount1": "0.000123",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1bb0945e7e9e49f25df960b99abd43bf7d7fbeac26065bfbe48904e26a54ea80-13",
+      "timestamp": "1782780623",
+      "tick": "-362688",
+      "amount0": "-0.772980193029359526",
+      "amount1": "0.000138",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5ae2f84c17dbffd600bdee8488d46d51818a28ee1f480890151b2052fe517dae-7",
+      "timestamp": "1782780659",
+      "tick": "-362629",
+      "amount0": "-1.094658331828273656",
+      "amount1": "0.000196",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe255869729d6178e9982f10037d30e0e9c3bd60730026a744913fa65d74c66f3-37",
+      "timestamp": "1782780829",
+      "tick": "-362302",
+      "amount0": "-5.94136462388127816",
+      "amount1": "0.001083",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x6734047218c9c4d7d355a55309b7cbcf306ebbfb6ba7a9e5aae9d7ccfc8df4b2-34",
+      "timestamp": "1782780833",
+      "tick": "-362376",
+      "amount0": "1.341435932521386169",
+      "amount1": "-0.000245",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd3b393aad0003e33153cb56ed0e6e6f8975bb357de4070cb3078d1133568df49-62",
+      "timestamp": "1782780833",
+      "tick": "-362420",
+      "amount0": "0.797448299401565771",
+      "amount1": "-0.000145",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd404a902a0fba6d877a2c30cab3a507671f00783cac53f1ca013eef5af82e4c9-24",
+      "timestamp": "1782780837",
+      "tick": "-362353",
+      "amount0": "-1.223699239873432443",
+      "amount1": "0.000225",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x83d86c9869e9db5ddbfa01d3e237e28ae32864c1745d5cf40676dec49372a32d-17",
+      "timestamp": "1782780845",
+      "tick": "-362504",
+      "amount0": "2.758194516704162134",
+      "amount1": "-0.000501",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5ded1df385f1f90c04cb78ecd4f1854e34fac70587ce5a59d8c5221c4e21d05f-29",
+      "timestamp": "1782780849",
+      "tick": "-362370",
+      "amount0": "-2.426927561602751941",
+      "amount1": "0.000444",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x537f219708b7d8f9fc69b18a4d0a2858bb633026a1ba3fde7522f169e735e661-3",
+      "timestamp": "1782780851",
+      "tick": "-362324",
+      "amount0": "-0.843442771211222797",
+      "amount1": "0.000156",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc193f95d982bbe5341c109a25a003c6128e77412e866b0ead02d9caab6fd424f-34",
+      "timestamp": "1782780853",
+      "tick": "-362224",
+      "amount0": "-1.793454874961285209",
+      "amount1": "0.000333",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe4e6bc19c5ea26c82456eb269a1ba8914b5988b93e965e83944c39523be56bf2-13",
+      "timestamp": "1782782199",
+      "tick": "-362276",
+      "amount0": "0.936790586366871514",
+      "amount1": "-0.000173",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x601015a78fd634ac3d549c12768b6dd468e03fb5b2ee41b57ad30c3735edb1c8-3",
+      "timestamp": "1782784307",
+      "tick": "-362353",
+      "amount0": "1.391839986910757365",
+      "amount1": "-0.000255",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x4b00b93e2ddef61b1c0a12982e4588c1c763e65c9241ad07b594fea5fd728506-3",
+      "timestamp": "1782796233",
+      "tick": "-362405",
+      "amount0": "0.954671764122841701",
+      "amount1": "-0.000174",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x7111e3a4cce68c838e8de9eda1c0a771c7baa0ac8ced41239bc0a867e2636bee-15",
+      "timestamp": "1782829733",
+      "tick": "-362524",
+      "amount0": "2.16289425360150979",
+      "amount1": "-0.000391",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa6c9fed1c9063de15fe972d1a07ef670bfb7b906219ea1cd2622895b870d98a2-9",
+      "timestamp": "1782869959",
+      "tick": "-362545",
+      "amount0": "0.378262536382186874",
+      "amount1": "-0.000068",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd4105168e649e7fe7a17c8370587a8072124a13df335c5c48dc96b041cfdd463-10",
+      "timestamp": "1782894259",
+      "tick": "-362594",
+      "amount0": "0.899066019779275412",
+      "amount1": "-0.000161",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x9d0b258aa80bbac5c62296a0dbb73d8b2154636a136c1623e4d3412f0debb02e-12",
+      "timestamp": "1782977573",
+      "tick": "-362532",
+      "amount0": "-1.128714873203432322",
+      "amount1": "0.000204",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x99383caee1b424258fc0a22871a413dc699fe7251a43e46e9927e0e05a4cef7f-26",
+      "timestamp": "1783207015",
+      "tick": "-362479",
+      "amount0": "-0.956436594629392912",
+      "amount1": "0.000174",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x39ca6eec70ffb1fdb7b47916cf8c248908f4a158c459d0d9b60117912ba5a45c-3",
+      "timestamp": "1783258465",
+      "tick": "-362406",
+      "amount0": "-1.3350079177693791",
+      "amount1": "0.000244",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb8749908d2ccd093fd50467b7a002cc83bc0d95d643c40540eb202fff72112ca-13",
+      "timestamp": "1783259293",
+      "tick": "-362383",
+      "amount0": "-0.420988593294913341",
+      "amount1": "0.000078",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x387ac81deba3039e04bcf7115708043b6a42991206930d9c1d55b43f8172b093-27",
+      "timestamp": "1783259297",
+      "tick": "-362314",
+      "amount0": "-1.240857507090363701",
+      "amount1": "0.000229",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd24334482a76af4130d132aa3d4508a045bbb23484ca385db404b2831a9e2e6c-15",
+      "timestamp": "1783266943",
+      "tick": "-362142",
+      "amount0": "-3.102627034946892461",
+      "amount1": "0.000579",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf472eaef963f848fc9176f21bd4fc4559c6a3541ba9ecf2a469b3409c5ef804e-3",
+      "timestamp": "1783281757",
+      "tick": "-362047",
+      "amount0": "-1.697837582430826325",
+      "amount1": "0.000321",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb8ff3e3a1bcb1b58fb9a93270469aa62a90955eabeca46fcfb47792438ee2cf5-10",
+      "timestamp": "1783282237",
+      "tick": "-362025",
+      "amount0": "-0.390336617300547739",
+      "amount1": "0.000075",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa0b4799702155dcb23e1377430aed505043529cb0ca2239bf8db690f8d14f924-16",
+      "timestamp": "1783282803",
+      "tick": "-361959",
+      "amount0": "-1.165899253714022707",
+      "amount1": "0.000223",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xeafb13b1f1e21ef0550a2d7cc2eaf487440cbd35b1b62be791697d04704db5e6-9",
+      "timestamp": "1783286345",
+      "tick": "-361890",
+      "amount0": "-1.220686805214000283",
+      "amount1": "0.000235",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd0f0c0b754cd55025b21fb8aa6d9e12b0e16f22e6a193157ae8ff1149a1f2081-9",
+      "timestamp": "1783288971",
+      "tick": "-361802",
+      "amount0": "-1.563063631740161031",
+      "amount1": "0.000303",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe697987ee5bd344fd2d7585f89765fa566ddac69d5eeafa7ec6f6e652d271558-21",
+      "timestamp": "1783289757",
+      "tick": "-361715",
+      "amount0": "-1.523773790842557887",
+      "amount1": "0.000298",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x1e12ec23b1ebf699c9fb05f8198cc97b4c7aa1f0c63e7290be01cb1493d24e7c-12",
+      "timestamp": "1783289935",
+      "tick": "-361693",
+      "amount0": "-0.387805872131211572",
+      "amount1": "0.000077",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xd35abb132066386008108457f1f0a96682ab690e1f88b4de3c233f7e73cc4b1d-18",
+      "timestamp": "1783289939",
+      "tick": "-361623",
+      "amount0": "-1.219039347887891733",
+      "amount1": "0.000241",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbb35994c6690a14101952dc52ce0e23c7165fa3dcf98a598408283839baa8578-19",
+      "timestamp": "1783289943",
+      "tick": "-361675",
+      "amount0": "0.909483808654411762",
+      "amount1": "-0.000178",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x28ac02711b50d0f83a2b35e685571f66571fa94e30c1a06c84875ea860682813-26",
+      "timestamp": "1783305005",
+      "tick": "-361705",
+      "amount0": "0.526803056272244398",
+      "amount1": "-0.000103",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5b2d98aeed83f2023af0750e6d2830684ca153194cb4e1b22fc9296d5341fea7-12",
+      "timestamp": "1783306455",
+      "tick": "-361773",
+      "amount0": "1.19281211307396143",
+      "amount1": "-0.000232",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf8d3aa87c1eb88b95f322b7a56766a15707cdbd937668420fb12e3127c187575-12",
+      "timestamp": "1783307609",
+      "tick": "-361864",
+      "amount0": "1.608946898115169537",
+      "amount1": "-0.00031",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x008e8656052d82351d0ed9d4caeada254019719123fc1f944edb4fb77383ce5b-9",
+      "timestamp": "1783307613",
+      "tick": "-361811",
+      "amount0": "-0.930826973127969035",
+      "amount1": "0.000181",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x52d0b537a0b82427498c38de160d5119da771cb093f8a074d73615d4504992e6-6",
+      "timestamp": "1783307661",
+      "tick": "-361881",
+      "amount0": "1.241861093842189205",
+      "amount1": "-0.000239",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe89f5d5102473d6d18fbcf8a506387cde96482cd5f374621b45626ad4a295173-23",
+      "timestamp": "1783307729",
+      "tick": "-361930",
+      "amount0": "0.867840051642601593",
+      "amount1": "-0.000166",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbe0a148ae4ed68dbd110cb2d5101ed27905eaecf192f96975c65a450ee8d0359-6",
+      "timestamp": "1783307815",
+      "tick": "-362037",
+      "amount0": "1.903868823165035511",
+      "amount1": "-0.000361",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x43f0db4ef9703b9e3602741fe97c08785ac63d489e9829a8ee751bad9bd656fc-16",
+      "timestamp": "1783308167",
+      "tick": "-362058",
+      "amount0": "0.37087170113572798",
+      "amount1": "-0.00007",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xbc7ff871329e1f9fd74dc40f88de5fafa02274de3c82271e9d3e35dbd0bb1aa3-13",
+      "timestamp": "1783308171",
+      "tick": "-362128",
+      "amount0": "1.268134357806876669",
+      "amount1": "-0.000238",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf39a0d4856217435d896ac9cecbd826c3502480667bf72a9d89885d6241bed6c-6",
+      "timestamp": "1783422939",
+      "tick": "-362204",
+      "amount0": "1.353779698208811021",
+      "amount1": "-0.000252",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x41726229cd605c8ac28ae7cb2bd28b8504d6b1099f20ddf121ce58da8aec2253-29",
+      "timestamp": "1783426265",
+      "tick": "-362280",
+      "amount0": "1.368842055755763649",
+      "amount1": "-0.000253",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0dc4c92e8e9c46ff16cf05fe579f79822d25684778e964dc2d02d58923a82227-13",
+      "timestamp": "1783426357",
+      "tick": "-362363",
+      "amount0": "1.519295592498651609",
+      "amount1": "-0.000279",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc90398c4ca91afbfe4cf4f0125680c03504bfe4140bd5a2abc2311024ac47bd6-26",
+      "timestamp": "1783427021",
+      "tick": "-362384",
+      "amount0": "0.377795019790690009",
+      "amount1": "-0.000069",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x368c4dd29455eeeff5a6108690a93101d281fdf690b02cc1ca7f52762ae90a91-10",
+      "timestamp": "1783430907",
+      "tick": "-362468",
+      "amount0": "1.529350622167507247",
+      "amount1": "-0.000278",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xdce063f36106b5f7d5e86e41e8c59aa099970bbce94add0f3cea665ef29c76a9-3",
+      "timestamp": "1783490527",
+      "tick": "-362408",
+      "amount0": "-1.087287111030713682",
+      "amount1": "0.000199",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xee0631f26dd8c40f584875d58851835e5adab4c7f11975a65f1d606fe583850c-6",
+      "timestamp": "1783496459",
+      "tick": "-362601",
+      "amount0": "3.522474186965020052",
+      "amount1": "-0.000635",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x0bb26977dad15ae496d5314fce093df764fb6648396ceda756667ce34e64210c-12",
+      "timestamp": "1783496463",
+      "tick": "-362524",
+      "amount0": "-1.412208680503780083",
+      "amount1": "0.000255",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x90883333e70f2efbc1c9c32bb037a7c7c933f3f88448331b767f1a5a46784a83-10",
+      "timestamp": "1783496493",
+      "tick": "-362982",
+      "amount0": "8.496905497556590156",
+      "amount1": "-0.001494",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa7538ac9eda7cddcee9a4bdbee4f5a7dc0955894b1f768fa2842e05c8b8f1186-3",
+      "timestamp": "1783496501",
+      "tick": "-362936",
+      "amount0": "-0.856196067124499897",
+      "amount1": "0.000149",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x905c34dff6b64b05742a62a132a4d4138b4f92a8a2894b530e1d9634541a5de0-26",
+      "timestamp": "1783687553",
+      "tick": "-362845",
+      "amount0": "-1.706393844333589255",
+      "amount1": "0.000298",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xe62bf0dd49bb3dabd55ce76e6639c3b6b1e416386b52e3a55c7c9a78a89179a0-25",
+      "timestamp": "1783691873",
+      "tick": "-362497",
+      "amount0": "-6.385151142836288801",
+      "amount1": "0.00114",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x217474bcbf0dc54e3f0e50123f40492dd5183469cde88aaa093ec783ef0a2051-10",
+      "timestamp": "1783823363",
+      "tick": "-362430",
+      "amount0": "-1.227709857243463113",
+      "amount1": "0.000224",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xf95136790f6b44347adfce51b8bef2dbf8178a147b0ac4b9309a3ffa5762a2f0-9",
+      "timestamp": "1783823439",
+      "tick": "-362386",
+      "amount0": "-0.799324706005811573",
+      "amount1": "0.000147",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8fa6fe5ce6fa6d1a3dce7215935a01c3ce2384d656db6d05725a132308f3bcee-12",
+      "timestamp": "1783824097",
+      "tick": "-362335",
+      "amount0": "-0.931736829937599372",
+      "amount1": "0.000172",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x5e732bf78c05201a617a2a97890fb25356301b748f111f30834ae3f145335f4b-24",
+      "timestamp": "1783867823",
+      "tick": "-362229",
+      "amount0": "-1.902970618501013828",
+      "amount1": "0.000354",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x89bc2a122a41a28faad387d7c0e5c885ac21dc00b94ca2d458cb4753f362aef5-9",
+      "timestamp": "1783867881",
+      "tick": "-362171",
+      "amount0": "-1.050956318995691895",
+      "amount1": "0.000197",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x75af7f9ebc8df6ec3f358ed99d5b853463a2a47eb522f89aefed9726e9677cb9-3",
+      "timestamp": "1783919881",
+      "tick": "-362105",
+      "amount0": "-1.172356487833867675",
+      "amount1": "0.000221",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x367d4a630632b8aa175e181da697e38eee7a0f65be05c7568890c86daa5beea6-10",
+      "timestamp": "1783935617",
+      "tick": "-362165",
+      "amount0": "1.074479243812839666",
+      "amount1": "-0.000201",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa5726ee86aab3cd7a7ebc21ba5d1ec8c1b556ac628535a046bf1bd8ec7afbc47-3",
+      "timestamp": "1783948449",
+      "tick": "-362226",
+      "amount0": "1.103836018186039115",
+      "amount1": "-0.000205",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x05e956614f97da81f91c5f629026f6074e511650cadf3367f3d5ba3030bc3718-13",
+      "timestamp": "1783949703",
+      "tick": "-362376",
+      "amount0": "2.718599407455445947",
+      "amount1": "-0.0005",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xc763a6d10c351e18da35c966cf0b9f6d243b3e35d58ea0c433bfdb93ff66cd82-28",
+      "timestamp": "1783949707",
+      "tick": "-362287",
+      "amount0": "-1.613660271889363846",
+      "amount1": "0.000298",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb5814de6628e05cdd8932551279a77bc5606ad3b7561d6290d22b2ef2012e5a2-13",
+      "timestamp": "1783949711",
+      "tick": "-362373",
+      "amount0": "1.559097030660720497",
+      "amount1": "-0.000286",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x69b515dfcc36777188b9ae2e94ea6735d83503fb52d192d6d875bada746e3765-3",
+      "timestamp": "1784087489",
+      "tick": "-362421",
+      "amount0": "0.867617969304210882",
+      "amount1": "-0.000158",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8bfffbf4cfb7a16bfaf90d0d05deaab76bfc531b3cf763eb333cd678bb87e0da-18",
+      "timestamp": "1784214207",
+      "tick": "-362510",
+      "amount0": "1.636952142697583011",
+      "amount1": "-0.000296",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x8485ca8a35e6cd87f174029445ea9fd9d495c7d57db8a198d3fcc22a3e420c1f-9",
+      "timestamp": "1784385765",
+      "tick": "-362242",
+      "amount0": "-4.862582437470435112",
+      "amount1": "0.000894",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x800c032e57b7e8118587c0c5351410cdbecc5e99956e7def58b019a45dcbb77e-18",
+      "timestamp": "1784460123",
+      "tick": "-362293",
+      "amount0": "0.916553776891560841",
+      "amount1": "-0.000169",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x37a9b8214456377c2bb6de5cc04e5859d7d9fc8182772f2786d7b8adbbf9e4e2-12",
+      "timestamp": "1784470583",
+      "tick": "-362372",
+      "amount0": "1.446555186117379431",
+      "amount1": "-0.000265",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa4123f87cb390269ee61c94238332d44e5a13b98ecb31a0cc4c02f80aaed5e47-10",
+      "timestamp": "1784474451",
+      "tick": "-362445",
+      "amount0": "1.317736595468703268",
+      "amount1": "-0.000239",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xcd75d1158bbb7adfd4bed5215b9771af4d21de5c872cba7a7e385b5cbc1ae116-10",
+      "timestamp": "1784530659",
+      "tick": "-362504",
+      "amount0": "1.072777641913134982",
+      "amount1": "-0.000194",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0x32d7d7c4d0dc8966054b938481a35cc4f3ece6c8758606c80bf5097ed13350f1-10",
+      "timestamp": "1784535263",
+      "tick": "-362553",
+      "amount0": "0.912153543349088441",
+      "amount1": "-0.000164",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xeda08225e0cecc0fe63932f5735707d2a6676eb2b694a8bdd90043e15baecd7f-15",
+      "timestamp": "1784540273",
+      "tick": "-362634",
+      "amount0": "1.475728202609376308",
+      "amount1": "-0.000263",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xa62cda8b097e882d13909ab416d0e54949acd7e0a7cf0ad0c48935f1575f329b-9",
+      "timestamp": "1784753083",
+      "tick": "-362667",
+      "amount0": "0.610140354720785048",
+      "amount1": "-0.000108",
+      "amountUSD": "0"
+    },
+    {
+      "id": "0xb2fa9e7773776da40f9a565718c8360c023c9a793389370fe07d568a65bbbeeb-7",
+      "timestamp": "1788412211",
+      "tick": "-353743",
+      "amount0": "-132.387747638618932005",
+      "amount1": "0.036925",
+      "amountUSD": "0"
+    }
+  ]
+}

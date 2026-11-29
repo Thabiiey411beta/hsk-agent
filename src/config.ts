@@ -2,14 +2,21 @@
 // (eth_getCode on testnet RPC; source of truth @hskswap/sdk-core 1.0.3).
 import { readFileSync } from 'node:fs';
 export const TESTNET_RPC = 'https://testnet.hsk.xyz';
-export const MAINNET_RPC = 'https://mainnet.hsk.xyz';
 export const TESTNET_CHAIN_ID = 133;
 export const MAINNET_CHAIN_ID = 177;
+// No mainnet RPC / subgraph are kept in this repo: the agent refuses
+// chain 177 outright (see quoter.ts assertTestnet) and the deploy script
+// refuses any chain other than 133. The ONLY mainnet values in the tree
+// are: SUPRA.mainnet below (a reference address, never called — the agent
+// never talks to mainnet), and the mainnet deploy script's own constants
+// (scripts/deploy-mainnet.ts: MAINNET_RPC, MAINNET_POOL, EXPECTED_DEPLOYER),
+// which exist only for that one-off, separately-approved deploy. Mainnet
+// values were deleted from the agent path in the 2026-11-23 SOUL-audit fix
+// so no code path can accidentally point at mainnet; re-add them only as
+// part of a deliberate mainnet decision.
 
 export const TESTNET_SUBGRAPH =
   'https://graphnode-testnet.hashkeychain.net/subgraphs/name/uniswap-v3/hsk-test';
-export const MAINNET_SUBGRAPH =
-  'https://graphnode.hashkeychain.net/subgraphs/name/hskswap';
 
 export const ADDR = {
   factory: '0x2dC2c21D1049F786C535bF9d45F999dB5474f3A0',
@@ -19,14 +26,6 @@ export const ADDR = {
   whsk: '0xca8aaceec5db1e91b9ed3a344ba026c4a2b3ebf6',
   usdt: '0x98b6173a8b7dfc52ce8bc88f1184a918a1ccaa4f',
   usdc: '0x93f960a8dab5a541e93e6ddacd54f49a1750de81',
-} as const;
-
-// Mainnet addresses (from sdk-core; mainnet only — NEVER use on chain 133).
-export const MAINNET_ADDR = {
-  factory: '0x972cA9D1662F5e029cD18327D29026532E84c742',
-  router: '0x2c16f75b95Cf1390c328aB70e2CEE7f4b80bD8F3',
-  quoter: '0x603f70466fDdbE3F238220B9a74FFF419a2BbFDD',
-  whsk: '0xB210D2120d57b758EE163cFfb43e73728c471Cf1',
 } as const;
 
 // Supra Push Oracle (DORA S-Values) — verified live 2026-11-23 (see src/supra.ts).
@@ -80,21 +79,32 @@ export interface AgentConfig {
 }
 
 export const DEFAULT_CONFIG: AgentConfig = {
-  pollSeconds: 60,
+  pollSeconds: 60, // tuned, unverified — 60s matches the reference-median cadence
+  // Threshold 60 is structural, not tuned: supra alone (30) or TWAP alone
+  // (45) can never trade — at least two components must agree (signal.ts).
   minScore: 60,
+  // 10% / 30% match the deployed RiskVault v3 caps (1000 / 3000 bps); the
+  // agent enforces the tighter of on-chain vs local every poll.
   perTradeCap: 0.1,
   dailyCap: 0.3,
+  // 2% matches the deployed vault stop-loss (200 bps).
   stopLoss: 0.02,
+  // 5% daily loss / 10% drawdown match the deployed vault caps (500 / 1000 bps).
   dailyLossLimit: 0.05,
   maxDrawdown: 0.1,
-  riskAppetite: 0.5,
+  riskAppetite: 0.5, // tuned, unverified — scales size within the caps above
   paperEquityUsdt: 1000,
-  slippageBps: 50,
+  slippageBps: 50, // tuned, unverified — 0.5% slippage tolerance
+  // 24h: Supra's documented cadence is 6h, but the feed was ~6-7 days stale
+  // at integration — 24h is a tuned, unverified tolerance, not a vendor SLA.
   supraMaxAgeSec: 86400,
 };
 
 export function loadEnv(): { rpcUrl: string; privateKey?: string } {
   // Minimal .env loader (no dotenv dependency): KEY=VALUE lines, no logging of values.
+  // Kept deliberately (SOUL audit, 2026-11-23): dotenv is not installed, and
+  // swapping it in would change precedence — this loader reads ONLY the file,
+  // dotenv would let ambient process.env win. Two reads do not justify a dep.
   const out: Record<string, string> = {};
   try {
     const text = readFileSync(new URL('../.env', import.meta.url), 'utf8');
@@ -152,6 +162,17 @@ export const VAULTS = {
   // poolKind 1 tx 0xe4b599a6a0bbbb5a4c5dd3bafe22053f7ca57ca7d8b6a70489fcaf2510dc6863.
   // Verified live: caps 1000/3000/200/1000/500; stop-below-price does not
   // trigger, stop-above-price triggers (exitIfBreached tx 0x81c00ac7...).
+  // DRIFT (audit 2026-11-29, verified live by bytecode hash): the DEPLOYED
+  // testnet v3 predates the atomic setPool(address,uint8) change — its
+  // bytecode (10,564 bytes) has the OLD two setters setPool(address) +
+  // setPoolKind(uint8) (two txs, above) and lacks the atomic setter. The
+  // current contracts/RiskVault.sol (11,183 bytes) is byte-for-byte the
+  // MAINNET vault instead. Pool/kind/caps on testnet v3 are set correctly
+  // (verified live), and the agent never calls setPool, so nothing is
+  // broken — but the source and the deployed testnet v3 are NOT the same
+  // contract. To make them match, redeploy testnet v3 from the current
+  // source (a new deployment; needs a deliberate deploy run) — do not
+  // claim the deployed v3 has the atomic setter until then.
   v3: '0x67fD07BeB208878bA248fB6D99110904f9dB5DaF',
 } as const;
 
@@ -160,4 +181,5 @@ export const VAULTS = {
 export const OBSERVE_CARDINALITY_TARGET = 64;
 
 // 5-minute TWAP window (seconds) the RiskVault v2 exitIfBreached() uses.
+// Matches the vault contract's VAULT_TWAP_WINDOW (300) — keep them in sync.
 export const VAULT_TWAP_WINDOW_SEC = 300;

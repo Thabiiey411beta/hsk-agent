@@ -13,8 +13,6 @@
 // ~30-40 scattered daily closes, so the backtest also falls back most of the
 // time. ATR is wired in and used whenever the data genuinely supports it —
 // never extrapolated from 3 bars.
-import { clamp } from './math.js';
-
 export const ATR_PERIOD = 14;
 /** Daily bars needed: 14 TR values need 15 closes (first TR needs a prior close). */
 export const ATR_MIN_BARS = ATR_PERIOD + 1;
@@ -66,11 +64,14 @@ export function trueRange(bar: DailyBar, prevClose: number): number {
 }
 
 /** Wilder's ATR(14) over daily bars. Returns null when fewer than 15 bars
- *  (cannot form 14 true ranges) — the caller falls back, never guesses. */
+ *  (cannot form 14 true ranges) — the caller falls back, never guesses.
+ *  Bars are sorted by day first: true range uses the PREVIOUS bar's close,
+ *  so an unsorted input would silently compute garbage. */
 export function computeAtr(bars: DailyBar[], period: number = ATR_PERIOD): number | null {
-  if (bars.length < period + 1) return null;
+  const sorted = [...bars].sort((a, b) => a.day.localeCompare(b.day));
+  if (sorted.length < period + 1) return null;
   const trs: number[] = [];
-  for (let i = 1; i < bars.length; i++) trs.push(trueRange(bars[i], bars[i - 1].close));
+  for (let i = 1; i < sorted.length; i++) trs.push(trueRange(sorted[i], sorted[i - 1].close));
   if (trs.length < period) return null;
   // Wilder's smoothing: first ATR = mean of first `period` TRs, then
   // ATR = (prevATR * (period-1) + TR) / period.
@@ -109,6 +110,13 @@ export function sizeByAtr(input: AtrSizeInput): AtrSizeResult {
   if (!(atr > 0) || !(input.entryPrice > 0)) {
     return { sizeUsdt: 0, stopPrice: 0, stopFraction: 0, atr, blocked: true, reason: 'ATR sizing blocked: missing ATR or entry price' };
   }
+  // A zero/negative multiplier would put the stop AT or ABOVE the entry
+  // (stopFraction 0 -> rawSize risk/0 = Infinity, sized at the full cap
+  // with a stop that fires on the next tick); a non-positive risk fraction
+  // is equally meaningless. Both block instead of sizing.
+  if (!(riskFraction > 0) || !(mult > 0) || !Number.isFinite(riskFraction) || !Number.isFinite(mult)) {
+    return { sizeUsdt: 0, stopPrice: 0, stopFraction: 0, atr, blocked: true, reason: `ATR sizing blocked: invalid riskFraction ${riskFraction} / stopMultiplier ${mult} (must be finite and > 0)` };
+  }
   const stopDistance = mult * atr;
   if (stopDistance >= input.entryPrice) {
     return { sizeUsdt: 0, stopPrice: 0, stopFraction: 0, atr, blocked: true, reason: `ATR sizing blocked: 2x ATR (${stopDistance.toFixed(6)}) >= entry price — stop would be <= 0` };
@@ -134,9 +142,4 @@ export function sizeByAtr(input: AtrSizeInput): AtrSizeResult {
     blocked: false,
     reason: `ATR size ${size.toFixed(2)} USDT = risk ${(riskUsdt).toFixed(2)} / stop ${(stopFraction * 100).toFixed(2)}% (2x ATR ${atr.toFixed(6)}), capped at ${Math.min(capSize, dailyHeadroom).toFixed(2)}`,
   };
-}
-
-/** Clamp helper re-export for callers that scale ATR size by signal score. */
-export function clampSize(size: number, max: number): number {
-  return clamp(size, 0, max);
 }

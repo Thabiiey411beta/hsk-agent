@@ -42,10 +42,18 @@ export class Journal {
 
   readAll(): JournalEntry[] {
     if (!existsSync(this.file)) return [];
-    return readFileSync(this.file, 'utf8')
-      .split('\n')
-      .filter(Boolean)
-      .map((l) => JSON.parse(l) as JournalEntry);
+    // A single corrupt line (partial write, disk hiccup) must not make the
+    // whole journal unreadable — skip unparseable lines instead of throwing
+    // (the old code threw, which broke /api/journal and the anchor flow).
+    const out: JournalEntry[] = [];
+    for (const l of readFileSync(this.file, 'utf8').split('\n').filter(Boolean)) {
+      try {
+        out.push(JSON.parse(l) as JournalEntry);
+      } catch {
+        /* skip corrupt line — the rest of the journal stays readable */
+      }
+    }
+    return out;
   }
 
   tail(n: number): JournalEntry[] {

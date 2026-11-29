@@ -121,10 +121,101 @@ describe('replayEvents weights + gate options', () => {
     expect(res.trades.length).toBe(0);
   });
 
+  it('trend-gate results are labelled proxy only, not validated', () => {
+    const res = replayEvents(fallingEvents(), DEFAULT_CONFIG);
+    expect(res.trendGateNote).toMatch(/proxy only, not validated/);
+  });
+
   it('v1 defaults are gate OFF and ATR sizing OFF (v1 predates both)', () => {
     const res = replayEvents(fallingEvents(), DEFAULT_CONFIG, { weights: 'v1' });
     expect(res.weights).toBe('v1');
     expect(res.trendGate).toBe(false);
     expect(res.atrSizing).toBe(false);
+  });
+});
+
+describe('replayEvents trailing ATR (audit P1: no lookahead bias)', () => {
+  it('ATR at entry uses only bars from days BEFORE the entry, never future bars', () => {
+    // Days 0-15: quiet (two samples/day, 100/102 -> daily TR ~2, ATR ~2).
+    // Day 16: price collapses to 50 while the expensive pool stays 100 and
+    // the TWAP proxy is 62.5 -> v1 score 80, entry at 50.
+    // Days 17-29: price whipsaws 150/50 (daily TR ~100). A full-series ATR
+    // would see those future bars, compute ATR ~40, and block ATR sizing
+    // (2x ATR >= entry 50) -> fallback, atrUsed false. The trailing ATR
+    // is ~2 -> stop 4 USDT on a 50 entry (8%) -> raw size 125, capped by
+    // the per-trade cap (100) and then by the score-scaled cap size
+    // (score 80 -> 80 USDT), so the trade sizes 80 with atrUsed true.
+    // The atrUsed flag is the discriminator: under lookahead it is false.
+    const DAY = 86400;
+    const base = 1700000000;
+    const events: BacktestEvent[] = [];
+    for (let d = 0; d <= 15; d++) {
+      events.push({ ts: base + d * DAY, priceLowFee: 100, priceHighFee: 100, twapPrice: 100, volumeTrend: 1 });
+      events.push({ ts: base + d * DAY + 3600, priceLowFee: 102, priceHighFee: 100, twapPrice: 100, volumeTrend: 1 });
+    }
+    events.push({ ts: base + 16 * DAY, priceLowFee: 50, priceHighFee: 100, twapPrice: 62.5, volumeTrend: 1 });
+    for (let d = 17; d <= 29; d++) {
+      events.push({ ts: base + d * DAY, priceLowFee: d % 2 === 1 ? 150 : 50, priceHighFee: 100, twapPrice: 62.5, volumeTrend: 1 });
+    }
+    const res = replayEvents(events, DEFAULT_CONFIG, { weights: 'v1', atrSizing: true });
+    expect(res.atrUsed).toBe(true);
+    expect(res.trades.length).toBeGreaterThanOrEqual(1);
+    expect(res.trades[0].entryPrice).toBe(50);
+    expect(res.trades[0].sizeUsdt).toBe(80); // ATR-sized (raw 125, cap 100), then score-capped at 80
+  });
+
+  it('ATR is unavailable when fewer than 15 PRIOR days exist, even if later bars exist', () => {
+    // Only 5 days of history before the signal day, then 20 more days
+    // after it: the entry must fall back (atrUsed false), not borrow the
+    // future bars to reach 15.
+    const DAY = 86400;
+    const base = 1700000000;
+    const events: BacktestEvent[] = [];
+    for (let d = 0; d < 5; d++) {
+      events.push({ ts: base + d * DAY, priceLowFee: 100, priceHighFee: 100, twapPrice: 100, volumeTrend: 1 });
+    }
+    events.push({ ts: base + 5 * DAY, priceLowFee: 50, priceHighFee: 100, twapPrice: 62.5, volumeTrend: 1 });
+    for (let d = 6; d < 26; d++) {
+      events.push({ ts: base + d * DAY, priceLowFee: 50, priceHighFee: 100, twapPrice: 62.5, volumeTrend: 1 });
+    }
+    const res = replayEvents(events, DEFAULT_CONFIG, { weights: 'v1', atrSizing: true });
+    expect(res.atrUsed).toBe(false);
+    expect(res.trades.length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('replayEvents buy side (KNOWN ISSUE — pinned, not fixed; parent decision needed)', () => {
+  it('DOCUMENTED BEHAVIOR: the replay buys the low-fee pool even when it is the EXPENSIVE pool', () => {
+    // Live regime 2026-11-23: low-fee (0.05%) 78.24 vs high-fee (0.3%)
+    // 54.18 — the cheap pool is the HIGH-fee one, but the replay always
+    // enters at priceLowFee (78.24, the expensive side) while the signal's
+    // supra/TWAP components are computed off cheapPrice = min(...) = 54.18.
+    // This is the wrong side of the spread and a likely contributor to the
+    // losing v1 backtest. It is PINNED here, not fixed: changing the entry
+    // to the cheap pool would invalidate the documented v1 baseline
+    // reproduction (82 events, 8 trades, -42.73 USDT on the 2026-11-23
+    // dataset), so the parent must decide first. See the audit report.
+    const res = replayEvents(
+      [{ ts: 1700000000, priceLowFee: 78.24, priceHighFee: 54.18, twapPrice: 60, volumeTrend: 1 }],
+      DEFAULT_CONFIG,
+      { weights: 'v1' },
+    );
+    expect(res.trades.length).toBe(1);
+    expect(res.trades[0].entryPrice).toBeCloseTo(78.24, 2); // expensive pool, not 54.18
+  });
+});
+
+describe('replayEvents maxDrawdownPct (MTM equity curve, same method as mainnetReplay)', () => {
+  it('v1 on the falling series draws down to (about) its final loss; v2 with 0 trades draws down 0', () => {
+    const v1 = replayEvents(fallingEvents(), DEFAULT_CONFIG, { weights: 'v1' });
+    expect(v1.trades.length).toBeGreaterThan(0);
+    expect(v1.totalPnlUsdt).toBeLessThan(0);
+    // Price falls monotonically while the position is open, so the trough
+    // IS the final equity: maxDD ≈ |final loss %|.
+    expect(v1.maxDrawdownPct).toBeGreaterThan(0);
+    expect(v1.maxDrawdownPct).toBeCloseTo(Math.abs(v1.totalPnlPct), 1);
+    const v2 = replayEvents(fallingEvents(), DEFAULT_CONFIG, { weights: 'v2' });
+    expect(v2.trades.length).toBe(0);
+    expect(v2.maxDrawdownPct).toBe(0);
   });
 });

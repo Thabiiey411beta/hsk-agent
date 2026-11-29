@@ -5,10 +5,12 @@ returns nobody can check. This agent is verifiable by design — every decision
 logged with its reasons.
 
 **0:20–0:50 — Live data.** Web UI at localhost:8787: the fairly-priced
-tWHSK/tUSDT pool on HSK testnet (0.3% fee tier, ~0.0869 tUSDT/tWHSK, frozen —
-no swaps since Nov 4), signal score and its three components (Supra reference
-/ TWAP / volume). The old USDT/WHSK pools (~78 vs ~54, a 3,633 bps spread)
-appear only as a logged diagnostic — synthetic pricing, never traded.
+tWHSK/tUSDT pool on HSK testnet (0.3% fee tier, ~0.0869 tUSDT/tWHSK at the
+23 Nov check — re-check live before filming; it traded again 28 Nov and
+the old pools resumed too), signal score and its three components (Supra reference
+/ TWAP / volume). The old USDT/WHSK pools (~78 vs ~54 at the 23 Nov check,
+a 3,633 bps spread — now ~75 vs ~57, ~2,655 bps) appear only as a logged
+diagnostic — synthetic pricing, never traded.
 
 **0:50–1:30 — A decision, end to end.** Trigger a poll: RPC `observe()` TWAP
 → signal → trend gate → sizing → risk gates → journal entry. Show the journal
@@ -23,7 +25,9 @@ tx gas estimate 115,462). Nothing sent.
 seconds" — each answered live, each change journalled.
 
 **2:10–2:40 — Honest backtest.** 365 days of real subgraph swaps, two-pool
-replay: v1 baseline 8 trades, 0 wins, −4.27% paper (reproduced to the cent);
+replay (23 Nov snapshot on the 82-event dataset — re-check live; the
+dataset has since grown and the numbers moved, see DESIGN.md): v1 baseline
+8 trades, 0 wins, −4.27% paper (reproduced to the cent on that dataset);
 with the trend gate, 26 signals seen, 26 gate-blocked, 0 trades. Under the
 current (v2) weights: 0 signals, 0 trades — the gate is unit-tested, not
 backtest-validated under v2 (see DESIGN.md). Explain why (testnet price
