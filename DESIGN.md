@@ -458,10 +458,32 @@ paper equity 1,000 USDT per pool):**
 
 | Pool | swaps | window | trades | wins | WR | PF | net PnL | maxDD |
 |---|---|---|---|---|---|---|---|---|
-| WHSK/USDT 0.3% | 27,057 | 1 Feb–29 Nov 2026 (281 bars) | 39 | 21 | 53.8% | 1.04 | +0.63 (+0.06%) | 1.99% |
-| WETH/USDT 0.3% | 12,956 | 21 Apr–29 Nov 2026 (197 bars) | 34 | 16 | 47.1% | 2.88 | +30.92 (+3.09%) | 1.16% |
-| WBTC/USDT 0.3% | 448 | 21 Apr–29 Nov 2026 (108 bars) | 3 | 3 | 100% | ∞ (no losses) | +6.48 (+0.65%) | 0.08% |
-| **Combined** | 40,461 | — | **76** | **40** | **52.6%** | **2.20** | **+38.03 (+1.27%)** | **0.82%** |
+| WHSK/USDT 0.3% | 27,057 | 1 Feb–29 Nov 2026 (281 bars) | 41 | 21 | 51.2% | 0.90 | −1.69 (−0.17%) | 1.99% |
+| WETH/USDT 0.3% | 12,956 | 21 Apr–29 Nov 2026 (197 bars) | 34 | 19 | 55.9% | 3.81 | +36.68 (+3.67%) | 1.16% |
+| WBTC/USDT 0.3% | 448 | 21 Apr–29 Nov 2026 (108 bars) | 4 | 4 | 100% | ∞ (no losses) | +8.76 (+0.88%) | 0.08% |
+| **Combined** | 40,461 | — | **79** | **44** | **55.7%** | **2.43** | **+43.75 (+1.46%)** | **0.81%** |
+
+- **R3 freshness gate (2026-11-30, `MAINNET_R3_MAX_CLOSE_AGE_HOURS = 6`):**
+  criterion 4 FAILED on WETH (34/181 breach days), so the rule itself was
+  validated against the frozen series before any change: breach days have
+  median close gaps of 6.2h (WHSK) / 8.1h (WETH) / 10.9h (WBTC) vs OK-day
+  medians 2.6h / 1.9h / 8.0h — 42 of 57 breach days had gaps > 6h, i.e. R3
+  was firing on price movement after the last swap, not on pool/reference
+  disagreement; only 6 of 57 had a fresh close (gap ≤ 3h). The fix:
+  a day's divergence is evaluated ONLY when the prior day's close is
+  fresh (last swap within 6h of the 00:00 UTC CG point); a stale close
+  makes the day unevaluable (same treatment as a missing CG point —
+  R3 cannot prove divergence from a stale price; per-event staleness
+  stays R2's job). Effect: WHSK 39→41 trades, WBTC 3→4, WETH unchanged
+  at 34 — combined 76→79, wins 40→44, PnL +38.03→+43.75, DD 0.82%→0.81%.
+  WHSK standalone flipped slightly negative (PF 1.04→0.90, +0.63→−1.69);
+  WETH improved (PF 2.88→3.81, +30.92→+36.68) — reported as measured.
+  Sensitivity: 3h and 6h give identical results; 12h reproduces the
+  pre-fix 76 — the conclusion does not hinge on the cutoff. The gate,
+  not R3, is the binding constraint: R3 is checked before the gate, so
+  the 281 entries R3 used to block now reach the gate and 280 of them
+  fail it (WHSK gate-blocked 1,636→1,916). Still **21 short of the
+  100-trade bar** — honest miss, see "The bar" below.
 
 - **Final round (2026-11-29):** WBTC/USDT added as a third replay leg
   (same fixed rules; token0 WBTC is 8dp, so `MainnetPoolInput` gained
@@ -481,11 +503,14 @@ paper equity 1,000 USDT per pool):**
 - Reference series: CoinGecko daily 00:00 UTC points, used as the
   reference-median proxy capped at ±14 pts — labelled NOT an oracle.
   TWAPs are trailing-swap proxies (observe() has no history to replay).
-  WHSK: signals 1,956, gate-blocked 1,636, R3 breach days 1, R3-blocked
-  entries 281, R3-unevaluable 9 days, R2 stale events 65, R2 gate-blocked
-  0, ATR used, modes momentum 30 / mean-reversion 9. WETH: signals 309,
-  gate-blocked 206, R3 breach days 34, R3-blocked 69, R3-unevaluable 16,
+  WHSK: signals 1,957, gate-blocked 1,916, R3 breach days 0, R3-blocked
+  entries 0, R3-unevaluable 93 days, R2 stale events 65, R2 gate-blocked
+  0, ATR used, modes momentum 32 / mean-reversion 9. WETH: signals 260,
+  gate-blocked 206, R3 breach days 13, R3-blocked 20, R3-unevaluable 74,
   R2 stale 79, R2 gate-blocked 0, ATR used, modes momentum 34 / MR 0.
+  (R3 breach days fell from 1/34/22 to 0/13/2 under the freshness gate;
+  the 281 entries R3 used to block on WHSK now reach the gate and 280
+  fail it — see the R3 note above.)
 - **Acceptance criteria (§4.5 of the research file):** (1) replay
   reproduces §1.2 stats — gate pass 108/274 on the including-today
   definition (105 on the replay's lookahead-free prior-7 definition),
@@ -496,9 +521,14 @@ paper equity 1,000 USDT per pool):**
   observationIndex 73); (3) R2 fires on the 21 zero-swap days, never on
   a day with ≥10 swaps — PASS (65 WHSK + 79 WETH stale events, all on
   sparse days; R2 gate-blocked 0 because the score already blocks);
-  (4) R3 never fires vs CoinGecko daily closes — **FAIL**: WHSK breaches
-  1/272 days, WETH 34/181 days (WETH's reference is far noisier); the
-  rule still stands as a guardrail, it just fires in real data;
+  (4) R3 never fires vs CoinGecko daily closes — **SUPERSEDED 30 Nov**:
+  the criterion assumed the rule measured divergence; validation on the
+  frozen series showed it measured staleness (42/57 breach days had
+  close gaps > 6h). Replaced by the freshness gate (above): R3 evaluates
+  only on fresh-close days — WHSK 0 breach days, WETH 13/181, WBTC 2/75,
+  and only 6 of the 57 original breach days had a fresh close. The
+  original FAIL is kept as history, not deleted: WHSK breached 1/272
+  days, WETH 34/181 days under the ungated rule;
   (5) volume component defined on ≥95% of days — PASS (24h/24h ratio is
   defined whenever either day has a swap); (6) at least one full-signal
   day exists — PASS (73 trades).
@@ -514,15 +544,18 @@ paper equity 1,000 USDT per pool):**
   is spot-only, no executable live path) would have added 36 WHSK + 14
   WETH shorts = 117 trades; it is reported as a venue limitation only.
 
-**The bar — NO (honest miss on trade count, final round).** Newton's gate was 100+
+**The bar — NO (honest miss on trade count, final round + R3 fix).** Newton's gate was 100+
 trades with less drawdown and more wins than baseline. Baseline v1
-(365d testnet, re-run on the final code 29 Nov): 302 events, 12 trades,
-0 wins, −46.36 USDT (−4.64%), **max drawdown 4.64%** (MTM equity curve,
+(365d testnet, re-run on the final code + buy-side fix 30 Nov): 357 events, 15 trades,
+7W/8L, −54.80 USDT (−5.48%), **max drawdown 6.51%** (MTM equity curve,
 same method as the mainnet replay — `maxDrawdownPct` was added to the
-testnet replay for this comparison; the audit's −46.18 was on 301 events,
-one new swap since moved it −0.18). Mainnet combined (3 pools, final
-round): **76 trades (shortfall 24)**, 40 wins (win rate 52.6%, PF 2.20 — the wins leg
-passes), maxDD 0.82% vs 4.64% (the drawdown leg passes). Per-trade
+testnet replay for this comparison; the 29 Nov baseline was 302 events,
+12 trades, 0 wins, −46.36, DD 4.64% — the dataset grew 56 events as the
+old pools resumed trading 28–29 Nov, so the baseline comparison is not
+apples-to-apples across dates; the drawdown leg passes by a wide margin
+under either baseline). Mainnet combined (3 pools, final
+round + R3 freshness gate): **79 trades (shortfall 21)**, 44 wins (win rate 55.7%, PF 2.43 — the wins leg
+passes), maxDD 0.81% vs 6.51% (the drawdown leg passes). Per-trade
 quality passes; the trade-count leg does not. The other two legs pass,
 so this is a count shortfall, not a losing system — but the bar is the
 bar, and it is reported as NOT met. Do not cite the mainnet numbers as
@@ -544,18 +577,51 @@ length does not bind (3d/7d/14d all give 73 on the two main pools).
 (30d default window: 222 events — v1 5 trades / −3.77 / DD 0.38%;
 v1+gate 1 / −0.12; v1+ATR 5 / −3.77, ATR not used in the 30d window;
 v2 0; t-pool 0.)
+
+**Testnet re-run on the final code + buy-side fix (365d, 30 Nov ~09:05 SAST, live subgraph):**
+the traded price is now `min(priceLowFee, priceHighFee)` — the pool a
+real execution would use — instead of always the low-fee pool. In the
+live regime the low-fee (0.05%) pool is the EXPENSIVE one (78.24 vs
+54.18), so the old baseline entered at the expensive side. Dataset grew
+again (357 two-pool events, was 302; 74 t-pool swaps, was 72; 23 daily
+bars, was 22) as the old pools kept trading 28–29 Nov, so old-vs-new
+comparisons are confounded by 56 new events + the fix. Full output:
+`workspace/goals/hsk-chain-horizon-hackathon-ai-agent-trading/hidden_files/buy-side-rebaseline-20261130.txt`.
+
+| Command | events | signals | gate-blocked | trades | wins | PnL | maxDD |
+|---|---|---|---|---|---|---|---|
+| `--weights v1` | 357 | 15 | 0 | 15 | 7 | −54.80 (−5.48%) | 6.51% |
+| `--weights v1 --gate` | 357 | 271 | 271 | 0 | 0 | 0 | 0 |
+| `--weights v1 --atr` | 357 | 15 | 0 | 15 | 6 | −63.11 (−6.31%) | 6.51% |
+| `--weights v2` | 357 | 0 | 0 | 0 | 0 | 0 | 0 |
+| t-pool replay | 74 swaps | 0 | 0 | 0 | 0 | 0 | 0 |
+
+(30d window on the new code: 276 events — v1 5 trades, 5W/0L,
++10.89 (+1.09%), DD 0% — the fix flipped the recent window from losing
+(−3.77) to winning; v1+gate 0 trades, 242 signals, 242 blocked;
+v2 0; t-pool 0.) The 365d v1 baseline is still losing (−54.80, 7W/8L):
+the fix corrects the entry price, it does not make the testnet strategy
+profitable — the five new trades (28–29 Nov, all at the cheap 54.18
+side) went 4W/1L for +10.27, while the old January/August trades still
+lose −65.07. The mainnet replay is unaffected by this fix (single-pool
+engine, `--backtest-mainnet` reproduces the 29 Nov goldens exactly on
+the old code path) — the 79-trade combined number comes from the R3
+freshness gate, not the buy-side fix.
 **Live `--once` poll, final build, 29 Nov ~13:20 SAST: score 0, no trade**
 — R3 breach 857 bps (t-pool 0.087157 vs median ~0.0802; the testnet
 t-pool is ~8.6% above the real HSK price), R2 stale (last swap ~15h
 old), Supra stale >24h. The new rules fire correctly on live data.
 
-**Tests:** 245 passing (20 files), tsc clean — up from 208/208 (17 files)
+**Tests:** 246 passing (20 files), tsc clean — up from 208/208 (17 files)
 at audit. New: `test/apro.test.ts`, `test/mainnet-replay.test.ts`,
 `test/subgraph.test.ts`, regime/R2/R3/scale tests in
 `test/signal-tpool.test.ts`, momentum-gate tests in `test/trend.test.ts`,
 R3/R2/pyramiding tests in `test/agent-integration.test.ts`. Final round
 2026-11-29: WBTC golden (3 trades, +6.48) + per-pool decimals test in
-`test/mainnet-replay.test.ts`.
+`test/mainnet-replay.test.ts`. R3 freshness gate 2026-11-30: +1 test
+(stale close unevaluable / fresh close still breaches / legacy bars
+fall back to evaluating) and updated goldens (79 trades, 44 wins,
++43.75, DD 0.81%).
 
 ## Verified facts used (2026-11-23, re-checked live at integration time)
 - Testnet RPC `https://testnet.hsk.xyz`, chain 133, gas ~1 gwei. Mainnet chain 177, gas ~500 gwei (single snapshot; 500.001 gwei at the 23 Nov ~13:15 SAST check). Mainnet RiskVault deploy measured live: `eth_estimateGas` 2,517,143 gas on both chains → ~1.26 HSK at 500 gwei, ~1.30 HSK expected with setPool/setPoolKind, 2.60 HSK budgeted at 2x margin (see `MAINNET-NOTE.md`).
@@ -588,25 +654,19 @@ R3/R2/pyramiding tests in `test/agent-integration.test.ts`. Final round
   24h of sparse history.
 - Subgraph USD figures are all `"0"` — no USD pricing; price derived from `sqrtPrice`.
   The subgraph has NO `v3Pools` root field (query errors) — use `pools`/`swaps`.
-- **RiskVault v3** `0x67fD07BeB208878bA248fB6D99110904f9dB5DaF` (deployed
-  2026-11-23, integration pass): pool = t-pool, poolKind = 1, caps
-  1000/3000/200/1000/500, halted false. Verified live: stop below price does
-  not trigger; stop above price triggers (`exitIfBreached` tx `0x81c00a...`).
-  Anchor batch 0 tx `0xdca992...` (v2) / batch 1 tx `0xf28cdb...` (v3).
-  v1 `0x4D3f...` and v2 `0x9bF9...` stay deployed, superseded.
-  **Re-verified live 29 Nov:** v3 caps 1000/3000/200/1000/500, pool =
-  t-pool, kind 1, owner = agent = deployer, anchorCount 2. **Drift (audit
-  29 Nov):** the deployed testnet v3 predates the atomic
-  `setPool(address,uint8)` change — it has the old two setters
-  (`setPool(address)` + `setPoolKind(uint8)`, set in two txs) and its
-  bytecode (10,564 bytes) does NOT match the current
-  `contracts/RiskVault.sol` (11,183 bytes), which is byte-for-byte the
-  MAINNET vault `0x4D3fF0EE974b93C22103046715B20EC451c4f467` (caps
-  1000/3000/200/1000/500, pool = mainnet pool `0x4ff51576...`, kind 1,
-  owner = agent = deployer, anchorCount 0 — all read live 29 Nov). The
-  agent never calls setPool, and v3's pool/kind are set correctly, so
-  nothing is broken — but redeploy testnet v3 from current source before
-  claiming the deployed v3 has the atomic setter.
+- **RiskVault v3** `0xFD67902CEB5AE3712EcE53F251c474f0Ef89181E` (REDEPLOYED
+  2026-11-30 from current source — audit P1-8 drift fixed; deploy tx
+  `0x0fe72a98...`, pool set atomically tx `0x0167a693...`): pool = t-pool,
+  poolKind = 1, caps 1000/3000/200/1000/500, halted false. Verified live
+  30 Nov (`scripts/verify-testnet-vault.ts`): deployed code keccak ==
+  compiled artifact (11,284 bytes); stop below price does not trigger;
+  stop above price triggers (`exitIfBreached` tx `0x58cc9337...`);
+  `setAgent(0)` reverts `InvalidAgent` (0xbebdc757). The old v3
+  `0x67fD07BeB208878bA248fB6D99110904f9dB5DaF` (deployed 2026-11-23, old
+  two-setter bytecode, 10,564 bytes, anchorCount 2) stays deployed,
+  superseded. NOTE: current source (11,284 bytes) now differs from the
+  MAINNET vault `0x4D3fF0EE974b93C22103046715B20EC451c4f467` (11,183 bytes)
+  by the setAgent zero-address guard only — mainnet is unchanged on-chain.
 - Faucet `https://faucet-testnet.hsk.xyz/` unreachable from this VM (curl 000).
   No test HSK obtained at build time — see `FUNDS.md`.
 - DoraHacks rules (verified): mainnet deployment required for demo eligibility

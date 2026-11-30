@@ -82,6 +82,33 @@ describe('mainnet replay on synthetic fixtures', () => {
     expect(res.r3BreachDays).toBeGreaterThan(30);
     expect(res.trades.length).toBe(0); // every entry blocked by R3
   });
+
+  it('R3 freshness gate (2026-11-30): a stale close is unevaluable, a fresh close still breaches', () => {
+    // Same divergent prices in both cases (pool close 0.09 vs CG 0.08 =
+    // 1250 bps > 300): the ONLY difference is how stale the close is.
+    // Evidence: 42/57 breach days on the frozen series had close gaps
+    // > 6h — the rule was firing on price movement after the last swap,
+    // not on pool/reference disagreement.
+    const bar = (day: string, close: number, lastTs?: number) => ({ day, open: close, high: close, low: close, close, lastTs });
+    const cg = new Map([['2026-01-02', 0.08]]);
+    // Stale: last swap 2026-01-01 10:00 UTC, 14h before the CG point.
+    const stale = buildDivergenceMap(
+      [bar('2026-01-01', 0.09, Date.parse('2026-01-01T10:00:00Z') / 1000), bar('2026-01-02', 0.09)],
+      cg,
+    );
+    expect(stale.breached.get('2026-01-02')).toBeUndefined();
+    expect(stale.unevaluableDays).toBe(2); // 2026-01-01 has no prior bar + the stale day
+    // Fresh: last swap 2026-01-01 22:00 UTC, 2h before the CG point.
+    const fresh = buildDivergenceMap(
+      [bar('2026-01-01', 0.09, Date.parse('2026-01-01T22:00:00Z') / 1000), bar('2026-01-02', 0.09)],
+      cg,
+    );
+    expect(fresh.breached.get('2026-01-02')).toBe(true);
+    expect(fresh.unevaluableDays).toBe(1); // only 2026-01-01 (no prior bar)
+    // No lastTs (legacy bars) falls back to evaluating, as before.
+    const legacy = buildDivergenceMap([bar('2026-01-01', 0.09), bar('2026-01-02', 0.09)], cg);
+    expect(legacy.breached.get('2026-01-02')).toBe(true);
+  });
 });
 
 describe('mainnet replay on the saved real data (acceptance §4.5)', () => {
@@ -230,20 +257,27 @@ describe('mainnet replay on the saved real data (acceptance §4.5)', () => {
     const combined = combineMainnetResults([r1, r2, r3]);
     // Golden numbers (deterministic from the frozen files — if these move,
     // the replay code changed, not the data; update deliberately, not silently).
-    expect(r1.trades.length).toBe(39);
+    // Updated 2026-11-30 for the R3 freshness gate (6h close-freshness
+    // window — criterion 4 failed on WETH, so the rule was fixed, not the
+    // data): WHSK 39->41 trades (its single breach day had a 6.2h-stale
+    // close), WBTC 3->4 (20 of its 22 breach days were stale-close), WETH
+    // unchanged at 34 (its un-blocked days yielded no new entries).
+    // Sensitivity: 3h and 6h give identical results; 12h reproduces the
+    // pre-fix 76. Combined 79 — still 21 short of the 100-trade bar.
+    expect(r1.trades.length).toBe(41);
     expect(r2.trades.length).toBe(34);
-    expect(r3.trades.length).toBe(3);
-    expect(r3.wins).toBe(3);
+    expect(r3.trades.length).toBe(4);
+    expect(r3.wins).toBe(4);
     expect(r3.losses).toBe(0);
-    expect(r3.totalPnlUsdt).toBe(6.48);
+    expect(r3.totalPnlUsdt).toBe(8.76);
     expect(r3.maxDrawdownPct).toBe(0.08);
     expect(r3.atrUsed).toBe(true);
-    expect(r3.modeBreakdown.momentum).toBe(3);
-    expect(r3.r3BreachDays).toBe(22);
-    expect(combined.trades.length).toBe(76);
-    expect(combined.wins).toBe(40);
-    expect(combined.totalPnlUsdt).toBe(38.03);
-    expect(combined.maxDrawdownPct).toBe(0.82);
+    expect(r3.modeBreakdown.momentum).toBe(4);
+    expect(r3.r3BreachDays).toBe(2);
+    expect(combined.trades.length).toBe(79);
+    expect(combined.wins).toBe(44);
+    expect(combined.totalPnlUsdt).toBe(43.75);
+    expect(combined.maxDrawdownPct).toBe(0.81);
     // Drawdown is measured on the MTM equity curve the same way for every
     // variant (see combineMainnetResults); it must stay below the v1
     // baseline's drawdown (reported in DESIGN.md).

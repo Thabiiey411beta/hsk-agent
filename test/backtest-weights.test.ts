@@ -184,24 +184,23 @@ describe('replayEvents trailing ATR (audit P1: no lookahead bias)', () => {
   });
 });
 
-describe('replayEvents buy side (KNOWN ISSUE — pinned, not fixed; parent decision needed)', () => {
-  it('DOCUMENTED BEHAVIOR: the replay buys the low-fee pool even when it is the EXPENSIVE pool', () => {
+describe('replayEvents buy side (FIXED 2026-11-30 — was pinned, parent decided)', () => {
+  it('the replay buys the CHEAP pool, not the low-fee pool', () => {
     // Live regime 2026-11-23: low-fee (0.05%) 78.24 vs high-fee (0.3%)
-    // 54.18 — the cheap pool is the HIGH-fee one, but the replay always
-    // enters at priceLowFee (78.24, the expensive side) while the signal's
+    // 54.18 — the cheap pool is the HIGH-fee one. Before the fix the replay
+    // entered at priceLowFee (78.24, the expensive side) while the signal's
     // supra/TWAP components are computed off cheapPrice = min(...) = 54.18.
-    // This is the wrong side of the spread and a likely contributor to the
-    // losing v1 backtest. It is PINNED here, not fixed: changing the entry
-    // to the cheap pool would invalidate the documented v1 baseline
-    // reproduction (82 events, 8 trades, -42.73 USDT on the 2026-11-23
-    // dataset), so the parent must decide first. See the audit report.
+    // Fixed 2026-11-30: the traded price is min(priceLowFee, priceHighFee)
+    // everywhere (entry, exit, MTM, gate, ATR bars) — the pool a real
+    // execution would use. This re-baselines the v1 numbers; the old
+    // expensive-side baseline is kept in DESIGN.md as dated history.
     const res = replayEvents(
       [{ ts: 1700000000, priceLowFee: 78.24, priceHighFee: 54.18, twapPrice: 60, volumeTrend: 1 }],
       DEFAULT_CONFIG,
       { weights: 'v1' },
     );
     expect(res.trades.length).toBe(1);
-    expect(res.trades[0].entryPrice).toBeCloseTo(78.24, 2); // expensive pool, not 54.18
+    expect(res.trades[0].entryPrice).toBeCloseTo(54.18, 2); // cheap pool, not 78.24
   });
 });
 

@@ -15,7 +15,7 @@ const fakeWallet = {
   provider: { getNetwork: async () => ({ chainId: 133n }) },
 } as any;
 
-const VAULT = '0x67fD07BeB208878bA248fB6D99110904f9dB5DaF';
+const VAULT = '0xFD67902CEB5AE3712EcE53F251c474f0Ef89181E'; // testnet v3, redeployed 2026-11-30
 const ANCHORED_TOPIC = keccak256(toUtf8Bytes('Anchored(uint256,bytes32)'));
 
 function sentTx(hash: string, logs: Array<{ topics: string[] }> = []) {

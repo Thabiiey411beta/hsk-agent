@@ -14,9 +14,10 @@ describe('buildDailyBars', () => {
       { t: base + DAY + 3600, price: 105 },
     ]);
     expect(bars.length).toBe(2);
-    expect(bars[0]).toEqual({ day: new Date(base * 1000).toISOString().slice(0, 10), open: 100, high: 110, low: 90, close: 90 });
+    expect(bars[0]).toEqual({ day: new Date(base * 1000).toISOString().slice(0, 10), open: 100, high: 110, low: 90, close: 90, lastTs: base + 7200 });
     expect(bars[1].open).toBe(95);
     expect(bars[1].close).toBe(105);
+    expect(bars[1].lastTs).toBe(base + DAY + 3600); // close freshness, used by the R3 gate
   });
   it('ignores non-positive prices', () => {
     expect(buildDailyBars([{ t: base, price: 0 }, { t: base + 60, price: 50 }]).length).toBe(1);

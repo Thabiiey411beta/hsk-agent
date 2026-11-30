@@ -155,7 +155,7 @@ export function replayEvents(
   let gateBlocked = 0;
   let signalsSeen = 0;
   let atrUsed = false;
-  const dailyBars = buildDailyBars(events.map((e) => ({ t: e.ts, price: e.priceLowFee })));
+  const dailyBars = buildDailyBars(events.map((e) => ({ t: e.ts, price: Math.min(e.priceLowFee, e.priceHighFee) })));
   // NO full-series ATR: computing ATR once over all bars would let an entry
   // size itself with volatility from days AFTER the trade (lookahead bias —
   // the v1+ATR row in DESIGN.md was computed that way). ATR at entry time
@@ -181,7 +181,16 @@ export function replayEvents(
       risk.equity = equity;
       risk.peakEquity = Math.max(risk.peakEquity, equity);
     }
-    const price = ev.priceLowFee; // traded pool
+    // Traded price = the CHEAP pool (min of the two). The signal's
+    // supra/TWAP components are computed off cheapPrice = min(...), so the
+    // replay must trade that same price: buying the low-fee pool when it is
+    // the EXPENSIVE side (live regime: 0.05% pool 78.24 vs 0.3% pool 54.18)
+    // put every entry ~44% above the price the signal evaluated — the
+    // buy-side flaw (audit P2, pinned until 2026-11-30). Fixed: entry,
+    // exit, MTM, gate and ATR bars all use the cheap price — the pool a
+    // real execution would use. This re-baselines the v1 numbers; the old
+    // (expensive-side) baseline is kept in DESIGN.md as dated history.
+    const price = Math.min(ev.priceLowFee, ev.priceHighFee); // traded pool: the cheap one
     // NOTE: no historical Supra series exists, so the backtest calls
     // scoreSignal() WITHOUT a Supra reference — the supra component scores 0
     // (missing) for every event. Any backtest improvement comes from the
@@ -294,7 +303,8 @@ export function replayEvents(
     sampleMtm(price);
   }
   if (open) {
-    const last = events[events.length - 1].priceLowFee;
+    const lastEv = events[events.length - 1];
+    const last = Math.min(lastEv.priceLowFee, lastEv.priceHighFee); // cheap pool, same as entry side
     const pnlPct = (last - open.entryPrice) / open.entryPrice;
     const pnl = open.sizeUsdt * pnlPct;
     equity += pnl;

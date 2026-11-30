@@ -32,6 +32,9 @@ export interface DailyBar {
   high: number;
   low: number;
   close: number;
+  /** Timestamp (seconds) of the LAST sample of the day — i.e. how fresh
+   *  the close is. Set by buildDailyBars; absent on hand-built bars. */
+  lastTs?: number;
 }
 
 /** Group swap-price samples into UTC daily bars (open = first, close = last,
@@ -53,6 +56,7 @@ export function buildDailyBars(samples: PriceSample[]): DailyBar[] {
       high: Math.max(...arr.map((x) => x.price)),
       low: Math.min(...arr.map((x) => x.price)),
       close: arr[arr.length - 1].price,
+      lastTs: arr[arr.length - 1].t,
     });
   }
   return bars;

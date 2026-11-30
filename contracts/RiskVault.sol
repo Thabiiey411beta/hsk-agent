@@ -36,6 +36,7 @@ contract RiskVault {
     error PositionAlreadyExists(bytes32 id);
     error InvalidPool();
     error InvalidPoolKind(uint8 kind);
+    error InvalidAgent();
 
     // Hard ceilings for owner-set caps (bps). Drawdown 50%, daily loss 20%,
     // per-trade 10% — the owner can tighten below these, never loosen above
@@ -163,7 +164,15 @@ contract RiskVault {
             revert CapsOutOfOrder("stopLossBps", "maxDrawdownBps");
     }
 
+    /// @notice Owner-only agent rotation. Zero address is rejected: an
+    /// agent of 0x0 would silently disable every owner/agent-gated path
+    /// (anchor, registerPosition, halt) with no recovery except another
+    /// owner call — the check fails closed at the call site instead.
+    /// Added 2026-11-30 (audit nit fix); the mainnet vault (0x4D3f…)
+    /// predates this guard — its setAgent has no zero check, which is
+    /// recoverable by the owner and unchanged on-chain.
     function setAgent(address _agent) external onlyOwner {
+        if (_agent == address(0)) revert InvalidAgent();
         agent = _agent;
         emit AgentSet(_agent);
     }

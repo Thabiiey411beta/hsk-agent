@@ -76,16 +76,15 @@ registerPosition + poolKind-aware `exitIfBreached` (Hardhat; deploy script in
 - Live `--once` poll: same — signal 0, **no live trade executed**. The
   threshold was not lowered to force a trade; the one-live-trade allowance
   is unspent.
-- RiskVault v3 `0x67fD07BeB208878bA248fB6D99110904f9dB5DaF`: pool = t-pool,
-  poolKind = 1, caps 10/30/2/10/5%. Verified live: a stop below the price does
-  not trigger; a stop above the price triggers (`exitIfBreached` tx
-  `0x81c00a...`). Journal batch 1 anchored on v3 (tx `0xf28cdb...`).
-  **Drift found 29 Nov:** the deployed testnet v3 predates the atomic
-  `setPool(address,uint8)` change — it has the old two setters and its
-  bytecode (10,564 bytes) does NOT match the current source (11,183 bytes,
-  which is byte-for-byte the mainnet vault). Pool/kind/caps are set
-  correctly, so nothing is broken, but the source ≠ deployed testnet v3
-  until it is redeployed from current source. See `src/config.ts` (VAULTS.v3).
+- RiskVault v3 `0xFD67902CEB5AE3712EcE53F251c474f0Ef89181E` (REDEPLOYED
+  2026-11-30 from current source — audit P1-8 drift fixed; deploy tx
+  `0x0fe72a98...`): pool = t-pool, poolKind = 1, caps 10/30/2/10/5%.
+  Verified live 30 Nov: deployed code keccak == compiled artifact
+  (11,284 bytes); a stop below the price does not trigger; a stop above
+  the price triggers (`exitIfBreached` tx `0x58cc9337...`); `setAgent(0)`
+  reverts `InvalidAgent`. Old v3 `0x67fD...` stays deployed, superseded.
+  NOTE: current source now differs from the mainnet vault (11,183 bytes)
+  by the setAgent guard only — mainnet is unchanged on-chain.
 - Backtest (365d, real subgraph swaps, two-pool replay): **v1 baseline
   (original weights, reproduced): 82 events, 8 trades, 0 wins, −42.73 USDT
   (−4.27%). With the trend gate: 26 signals seen, 26 gate-blocked, 0 trades,
@@ -104,19 +103,36 @@ registerPosition + poolKind-aware `exitIfBreached` (Hardhat; deploy script in
   drawdown 4.64%; v1+gate 1 trade, −0.12; v1+ATR 12 trades, −43.85;
   v2 0 trades; t-pool 0 trades. The v1 max drawdown (4.64%, MTM equity
   curve) is the baseline the mainnet validation is measured against.**
-- **Mainnet paper validation (29 Nov 2026, `node dist/cli.js
+  **Re-run 30 Nov 2026 ~09:05 SAST on the final code + buy-side fix
+  (365d): traded price is now `min(lowFee, highFee)` — the pool a real
+  execution would use (the old code always entered at the low-fee pool,
+  which is the EXPENSIVE one live: 78.24 vs 54.18). 357 events — v1 15
+  trades, 7W/8L, −54.80 USDT, maxDD 6.51%; v1+gate 0 trades (271
+  signals, 271 blocked); v1+ATR 15 trades, −63.11; v2 0; t-pool 0
+  (74 swaps). 30d window flipped to winning on the fix: v1 5 trades,
+  5W/0L, +10.89. The 365d v1 baseline is still losing — the fix
+  corrects the entry price, it does not make the testnet strategy
+  profitable. Full detail in DESIGN.md ("Backtest before/after").**
+- **Mainnet paper validation (30 Nov 2026, `node dist/cli.js
   --backtest-mainnet`, saved real swaps — NOT live profit): WHSK/USDT
-  0.3% mainnet, 27,057 swaps, 1 Feb–29 Nov 2026: 39 trades, 21 wins,
-  53.8% win rate, profit factor 1.04, +0.63 USDT, max drawdown 1.99%.
+  0.3% mainnet, 27,057 swaps, 1 Feb–29 Nov 2026: 41 trades, 21 wins,
+  51.2% win rate, profit factor 0.90, −1.69 USDT, max drawdown 1.99%.
   WETH/USDT 0.3% mainnet, 12,956 swaps, 21 Apr–29 Nov 2026: 34 trades,
-  16 wins, 47.1%, PF 2.88, +30.92 USDT, maxDD 1.16%. Combined: 73 trades,
-  37 wins, 50.7%, PF 1.99, +31.55 USDT (+1.58%), maxDD 1.22%. THE BAR
+  19 wins, 55.9%, PF 3.81, +36.68 USDT, maxDD 1.16%. WBTC/USDT 0.3%
+  mainnet, 448 swaps, 21 Apr–29 Nov 2026: 4 trades, 4 wins, 100%,
+  +8.76 USDT, maxDD 0.08%. Combined: 79 trades,
+  44 wins, 55.7%, PF 2.43, +43.75 USDT (+1.46%), maxDD 0.81%. THE BAR
   (100+ trades, less drawdown, more wins than the v1 baseline) is NOT met:
-  the wins leg passes (37 wins vs 0) and the drawdown leg passes (1.22%
-  vs 4.64%), but the trade-count leg fails — 73 of 100, shortfall 27.
-  Reference = CoinGecko daily points (proxy, capped ±14, NOT an oracle);
-  TWAPs = trailing-swap proxies. Full detail in DESIGN.md ("Limitations
-  fixes + mainnet paper validation").**
+  the wins leg passes (44 wins vs 7) and the drawdown leg passes (0.81%
+  vs 6.51%), but the trade-count leg fails — 79 of 100, shortfall 21.
+  The 76→79 move came from the R3 freshness gate (30 Nov): R3 now
+  evaluates only when the prior day's pool close is fresh (last swap
+  within 6h of the 00:00 UTC CoinGecko point) — validation showed the
+  ungated rule fired on stale closes, not divergence (42/57 breach days
+  had gaps > 6h). 3h and 6h cutoffs give identical results; 12h
+  reproduces the pre-fix 76. Reference = CoinGecko daily points (proxy,
+  capped ±14, NOT an oracle); TWAPs = trailing-swap proxies. Full detail
+  in DESIGN.md ("Limitations fixes + mainnet paper validation").**
   Diagnosis: testnet WHSK collapsed ~99% over 2026 (6,363 → 78 USDT/WHSK,
   synthetic testnet pricing); a mean-reversion strategy buys into that
   downtrend, and sparse swaps let stop-losses gap through. This is a paper

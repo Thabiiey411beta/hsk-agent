@@ -75,6 +75,23 @@ export const MAINNET_TWAP_STALE_SEC = 12 * 3600;
 export const MAINNET_GATE_STALE_SEC = 24 * 3600;
 /** R3: divergence threshold, pool close vs CoinGecko daily price. */
 export const MAINNET_DIVERGENCE_MAX_BPS = 300;
+/**
+ * R3 freshness gate (added 2026-11-30 — criterion 4 failed on WETH, so the
+ * rule itself was validated against the full frozen series): a day's
+ * divergence is evaluated ONLY when the prior day's pool close is fresh —
+ * the last swap of D-1 within this many hours of the CG point at 00:00 UTC
+ * of D. Evidence (frozen data, all three pools): breach days have median
+ * close gaps of 6.2h (WHSK), 8.1h (WETH), 10.9h (WBTC) vs OK-day medians
+ * 2.6h / 1.9h / 8.0h — 42 of 57 breach days have gaps > 6h, i.e. the rule
+ * was firing on stale closes (price moved after the last swap), not on
+ * pool/reference disagreement. Only 6 of 57 breach days have a fresh
+ * close (gap <= 3h). A stale close makes the day UNEVALUABLE (same
+ * treatment as a missing CG point — R3 cannot prove divergence from a
+ * stale price; per-event staleness stays R2's job). 6h sits between the
+ * OK-day median (~2h) and the breach-day median (~8h); it is a
+ * measurement-validity window, not a tuned trading parameter.
+ */
+export const MAINNET_R3_MAX_CLOSE_AGE_HOURS = 6;
 /** Max holding period (seconds) — 7 days, time-based (see header). */
 export const MAINNET_MAX_HOLD_SEC = 7 * 86400;
 
@@ -94,6 +111,9 @@ export interface MainnetPoolInput {
   dec0?: number;
   /** token1 (USDT) decimals (default 6). */
   dec1?: number;
+  /** R3 close-freshness window in hours (default 6 — see
+   *  MAINNET_R3_MAX_CLOSE_AGE_HOURS). Diagnostic runs may pass 3. */
+  r3MaxCloseAgeHours?: number;
 }
 
 export interface MainnetTrade {
@@ -176,25 +196,42 @@ function upperBound(xs: number[], x: number): number {
 /**
  * Daily R3 breach map: for each UTC date D, breached when
  * |pool close(D-1) - CG(D)| / CG(D) > 3%. CG(D) is the 00:00 UTC price,
- * i.e. the end of D-1 — the two prices are time-aligned, unlike a
- * per-swap comparison against the day-start point (which measures
- * intraday drift, not divergence).
+ * i.e. the end of D-1 — the two prices are time-aligned ONLY when the
+ * pool's last swap of D-1 is close to midnight. When the close is stale
+ * (last swap more than maxCloseAgeHours before 00:00 UTC of D), the day
+ * is UNEVALUABLE, not breached: a stale close cannot prove divergence
+ * (2026-11-30 validation: 42/57 breach days had gaps > 6h; the rule was
+ * firing on price movement after the last swap, not on disagreement).
+ * Bars without a lastTs (hand-built / legacy bars) are evaluated as
+ * before — the gate only applies when the timestamp is known. Per-event
+ * staleness stays R2's job; unevaluable days do NOT block entries
+ * (r3Breached defaults false), matching the existing treatment of a
+ * missing CG point.
  */
 export function buildDivergenceMap(
   bars: DailyBar[],
   cgByDay: Map<string, number>,
   maxBps: number = MAINNET_DIVERGENCE_MAX_BPS,
+  maxCloseAgeHours: number = MAINNET_R3_MAX_CLOSE_AGE_HOURS,
 ): { breached: Map<string, boolean>; unevaluableDays: number } {
-  const byDay = new Map(bars.map((b) => [b.day, b.close]));
+  const byDay = new Map(bars.map((b) => [b.day, b]));
   const breached = new Map<string, boolean>();
   let unevaluableDays = 0;
   for (const bar of bars) {
+    const dayStart = Date.parse(`${bar.day}T00:00:00Z`) / 1000;
     const prev = new Date(`${bar.day}T00:00:00Z`);
     prev.setUTCDate(prev.getUTCDate() - 1);
     const prevDay = prev.toISOString().slice(0, 10);
-    const prevClose = byDay.get(prevDay);
+    const prevBar = byDay.get(prevDay);
+    const prevClose = prevBar?.close;
     const cg = cgByDay.get(bar.day);
     if (prevClose === undefined || cg === undefined || cg <= 0) {
+      unevaluableDays++;
+      continue;
+    }
+    // Freshness gate: the prior close must be within maxCloseAgeHours of
+    // the CG point (00:00 UTC of D). A stale close is unevaluable.
+    if (prevBar?.lastTs !== undefined && dayStart - prevBar.lastTs > maxCloseAgeHours * 3600) {
       unevaluableDays++;
       continue;
     }
@@ -218,7 +255,12 @@ export function buildMainnetEvents(input: MainnetPoolInput): {
   const bars = buildDailyBars(swaps.map((s, i) => ({ t: s.timestamp, price: prices[i] })));
   const barsByDay = new Map(bars.map((b) => [b.day, b]));
   const barDays = bars.map((b) => b.day);
-  const { breached, unevaluableDays } = buildDivergenceMap(bars, input.cgByDay);
+  const { breached, unevaluableDays } = buildDivergenceMap(
+    bars,
+    input.cgByDay,
+    MAINNET_DIVERGENCE_MAX_BPS,
+    input.r3MaxCloseAgeHours ?? MAINNET_R3_MAX_CLOSE_AGE_HOURS,
+  );
   const events: MainnetEvent[] = [];
   for (let i = 0; i < swaps.length; i++) {
     const ts = swaps[i].timestamp;

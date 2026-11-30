@@ -127,6 +127,11 @@ export const EAS = {
   schemaRegistry: '0x4200000000000000000000000000000000000020',
   // Flow's trade schema, already registered on testnet 133 — reuse it, do
   // NOT re-register the same schema string (duplicate registration reverts).
+  // Registered on MAINNET 177 on 2026-11-30 (tx
+  // 0xccc1a4a1a9d83f69e4feee7bb1b9b326e5a150ac67d947a8b9808648388acb06,
+  // 170,725 gas, 0.08536 HSK) — the UID is IDENTICAL to the testnet one
+  // because the inputs are identical (same schema string, resolver 0x0,
+  // revocable false). Mainnet attestations can now use this UID.
   flowSchemaUid: '0x1c0c01e337924a140372f0043e9a9a3125e0e276b6dae78382676b3d0e53a04f',
   flowSchema:
     'bytes32 proposalId,bytes32 rationaleHash,bytes32 txHash,uint256 notionalUsd,bool exitPath,string engine,string origin',
@@ -156,24 +161,24 @@ export const T_POOL = {
 export const VAULTS = {
   v1: '0x4D3fF0EE974b93C22103046715B20EC451c4f467',
   v2: '0x9bF92125ba39c9a23D373aeFb408d7aF1C14A193', // deployed 2026-11-23, superseded by v3
-  // v3 (deployed 2026-11-23, integration pass): poolKind-aware price math so
-  // exitIfBreached() works on the tWHSK/tUSDT pool. Pool set to the t-pool
-  // tx 0x549b55adfeb8ee2fae5dc95ca551a7e02160c78a3146bc14ca9288645ed95b87,
-  // poolKind 1 tx 0xe4b599a6a0bbbb5a4c5dd3bafe22053f7ca57ca7d8b6a70489fcaf2510dc6863.
-  // Verified live: caps 1000/3000/200/1000/500; stop-below-price does not
-  // trigger, stop-above-price triggers (exitIfBreached tx 0x81c00ac7...).
-  // DRIFT (audit 2026-11-29, verified live by bytecode hash): the DEPLOYED
-  // testnet v3 predates the atomic setPool(address,uint8) change — its
-  // bytecode (10,564 bytes) has the OLD two setters setPool(address) +
-  // setPoolKind(uint8) (two txs, above) and lacks the atomic setter. The
-  // current contracts/RiskVault.sol (11,183 bytes) is byte-for-byte the
-  // MAINNET vault instead. Pool/kind/caps on testnet v3 are set correctly
-  // (verified live), and the agent never calls setPool, so nothing is
-  // broken — but the source and the deployed testnet v3 are NOT the same
-  // contract. To make them match, redeploy testnet v3 from the current
-  // source (a new deployment; needs a deliberate deploy run) — do not
-  // claim the deployed v3 has the atomic setter until then.
-  v3: '0x67fD07BeB208878bA248fB6D99110904f9dB5DaF',
+  // v3 (REDEPLOYED 2026-11-30 from the current source — audit P1-8 drift
+  // fixed): poolKind-aware price math so exitIfBreached() works on the
+  // tWHSK/tUSDT pool. Deploy tx 0x0fe72a981241d9a03d5ff7d27dca7247b44755c5e48608d801143e9cd57a2cdc
+  // (block 36421291, 2,670,547 gas); pool set atomically tx
+  // 0x0167a693210c296452b40b4ed536954f10c6247aa087cf28d7139639bcd7142c.
+  // Verified live 30 Nov (scripts/verify-testnet-vault.ts): deployed code
+  // keccak == compiled artifact (11,284 bytes, incl. the setAgent
+  // zero-address guard added 30 Nov); caps 1000/3000/200/1000/500,
+  // pool = t-pool, kind 1, owner = agent = deployer, halted false;
+  // stop-above-price triggers (exit tx 0x58cc9337...), stop-below-price
+  // does not; setAgent(0) reverts InvalidAgent (0xbebdc757).
+  // The OLD v3 0x67fD07BeB208878bA248fB6D99110904f9dB5DaF (deployed 23 Nov,
+  // old two-setter bytecode, 10,564 bytes, anchorCount 2) stays deployed,
+  // superseded. NOTE: current source (11,284 bytes) now differs from the
+  // MAINNET vault 0x4D3fF0EE974b93C22103046715B20EC451c4f467 (11,183 bytes,
+  // pre-guard source) by the setAgent guard only — mainnet is unchanged
+  // on-chain.
+  v3: '0xFD67902CEB5AE3712EcE53F251c474f0Ef89181E',
 } as const;
 
 // Target observation cardinality for pool TWAP reads. Verified live
